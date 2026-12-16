@@ -2712,3 +2712,45 @@ button:active{
     white-space:nowrap;
 
 }
+
+
+/* ===== Tách ảnh ghép thành khung ===== */
+.thumb-item .split-btn{
+    position:absolute;
+    bottom:6px;
+    right:6px;
+    width:24px;
+    height:24px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    background:rgba(20,18,24,.75);
+    color:var(--ink);
+    cursor:pointer;
+    font-size:13px;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:.15s ease;
+}
+.thumb-item:hover .split-btn,
+.thumb-item .split-btn:focus-visible{opacity:1}
+.thumb-item .split-btn:hover{background:var(--gold,#e0b04a);color:#1a1820;border-color:transparent}
+@media (hover:none){.thumb-item .split-btn{opacity:1}}
+.split-preview-canvas{
+    display:block;
+    margin:auto;
+    max-width:100%;
+    background:repeating-conic-gradient(#2a2730 0% 25%,#221f28 0% 50%) 50%/16px 16px;
+    border-radius:6px;
+}
+.split-check{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    font-size:12.5px;
+    color:var(--ink);
+    cursor:pointer;
+}
+.split-check input{accent-color:#e0b04a;margin-top:2px}

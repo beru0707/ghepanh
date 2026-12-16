@@ -472,6 +472,63 @@
 
     </div>
 
+    <div id="splitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="splitModalTitle">
+
+        <div class="crop-modal">
+
+            <div class="crop-modal-header">
+                <h3 id="splitModalTitle">⊞ Tách ảnh ghép thành từng khung</h3>
+                <button id="splitModalCloseBtn" type="button" class="settings-close-btn" title="Đóng">✖</button>
+            </div>
+
+            <div class="crop-modal-body">
+
+                <div class="crop-stage-wrap">
+                    <canvas id="splitPreviewCanvas" class="split-preview-canvas"></canvas>
+                </div>
+
+                <div class="crop-controls">
+
+                    <div class="setting-group">
+                        <label class="setting-label">Số khung</label>
+                        <div class="crop-coords-grid">
+                            <label class="setting-mini">Cột
+                                <input id="splitColsInput" type="number" min="1" max="50">
+                            </label>
+                            <label class="setting-mini">Hàng
+                                <input id="splitRowsInput" type="number" min="1" max="50">
+                            </label>
+                            <label class="setting-mini">Lề ngoài
+                                <input id="splitPadInput" type="number" min="0">
+                            </label>
+                            <label class="setting-mini">Khoảng cách
+                                <input id="splitGapInput" type="number" min="0">
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="splitAutoBtn" type="button" class="settings-reset-btn">✨ Theo lưới hiện tại</button>
+
+                    <label class="split-check">
+                        <input id="splitSyncCellInput" type="checkbox" checked>
+                        Đồng bộ kích thước ô &amp; số cột để ghép lại y nguyên
+                    </label>
+
+                    <p id="splitInfo" class="crop-image-info"></p>
+
+                </div>
+
+            </div>
+
+            <div class="crop-modal-footer">
+                <button id="splitCancelBtn" type="button" class="modal-btn-secondary">Hủy</button>
+                <button id="splitConfirmBtn" type="button" class="modal-btn-primary">⊞ Tách thành khung</button>
+            </div>
+
+        </div>
+
+    </div>
+
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <!-- ========================= -->
@@ -493,6 +550,8 @@
     <script src="js/drag.js"></script>
 
     <script src="js/export.js"></script>
+
+    <script src="js/split.js"></script>
 
     <script src="js/app.js"></script>
 
