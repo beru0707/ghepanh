@@ -271,6 +271,18 @@ function renderSidebar() {
 
         item.appendChild(remove);
 
+        const splitBtn = document.createElement("button");
+        splitBtn.type = "button";
+        splitBtn.className = "split-btn";
+        splitBtn.textContent = "⊞";
+        splitBtn.title = "Tách ảnh ghép thành từng khung";
+        splitBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (typeof openSplitModal === "function") openSplitModal(index);
+        };
+        splitBtn.ondragstart = (e) => e.preventDefault();
+        item.appendChild(splitBtn);
+
         sidebar.appendChild(item);
 
     });
