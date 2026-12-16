@@ -345,6 +345,8 @@ function deletePreviewImage(index){
 
     renderSidebar();
 
+    updateImageCount();
+
     mergeImages();
 
     setStatus("Đã xóa ảnh");

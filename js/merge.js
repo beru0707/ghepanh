@@ -41,6 +41,13 @@ function mergeImages(){
 
         }
 
+        if(typeof updateResetCropBtn==="function"){
+
+            updateResetCropBtn();
+
+        }
+
+
         setStatus("Chưa có ảnh để ghép");
 
         return;
@@ -96,6 +103,13 @@ function mergeImages(){
         setOutputInfo(`${cols}×${rows} • ${canvas.width}×${canvas.height} px`);
 
     }
+
+    if(typeof updateResetCropBtn==="function"){
+
+        updateResetCropBtn();
+
+    }
+
 
     setStatus("Đã ghép " + source.length + " ảnh");
 

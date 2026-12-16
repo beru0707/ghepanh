@@ -36,6 +36,21 @@ function setCropRect(x, y, w, h){
    RESET
 =========================================== */
 
+/* Nút "↩ Ảnh gốc" chỉ hiện khi đang có ảnh đã crop */
+
+function updateResetCropBtn(){
+
+    const btn = document.getElementById("resetCropBtn");
+
+    if(btn){
+
+        btn.hidden = croppedImages.length === 0;
+
+    }
+
+}
+
+
 function resetCrop(){
 
     croppedImages = [];

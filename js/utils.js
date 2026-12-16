@@ -45,9 +45,6 @@ const preview =
 const cropBtn =
     document.getElementById("cropBtn");
 
-const mergeBtn =
-    document.getElementById("mergeBtn");
-
 const downloadBtn =
     document.getElementById("downloadBtn");
 
@@ -127,6 +124,22 @@ function showToast(message, type = "info"){
    IMAGE COUNT
 =========================================== */
 
+/* Thanh Zoom nổi: chỉ hiện ở chế độ Ghép lưới và khi đã có ảnh */
+
+function updateGridZoomVisibility(){
+
+    const pill = document.getElementById("gridZoomControls");
+
+    if(!pill) return;
+
+    const overlayEl = document.getElementById("overlayWorkspace");
+
+    const overlayOpen = !!overlayEl && !overlayEl.classList.contains("hidden");
+
+    pill.classList.toggle("hidden", files.length === 0 || overlayOpen);
+
+}
+
 function updateImageCount(){
 
     imageCount.textContent =
@@ -143,6 +156,9 @@ function updateImageCount(){
         previewEmptyState.classList.toggle("hidden", files.length > 0);
 
     }
+
+
+    updateGridZoomVisibility();
 
 }
 

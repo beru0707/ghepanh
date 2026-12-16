@@ -52,34 +52,27 @@
                     ✂ Crop
                 </button>
 
-                <button id="resetCropBtn" type="button" title="Khôi phục ảnh gốc chưa crop">
+                <button id="resetCropBtn" type="button" hidden title="Khôi phục ảnh gốc chưa crop">
                     ↩ Ảnh gốc
-                </button>
-
-                <button id="mergeBtn" type="button">
-                    🖼 Ghép
                 </button>
 
                 <button id="downloadBtn" type="button" title="Xuất ảnh (Ctrl+S)">
                     💾 Xuất ảnh
                 </button>
 
-                <label class="btn cols-field">
-                    Số cột
+                <div class="cols-control" title="Số cột của lưới (để trống = tự động)">
+                    <label for="colsInput">Cột:</label>
                     <input
                         id="colsInput"
                         type="number"
                         min="1"
                         max="20"
                         placeholder="Tự động">
-                </label>
+                    <button id="autoGridBtn" type="button" title="Về chế độ tự động" hidden>↺</button>
+                </div>
 
-                <button id="autoGridBtn" type="button">
-                    🔄 Tự động
-                </button>
-
-                <button id="gridSettingsBtn" type="button" title="Tùy chỉnh khoảng cách, bo góc, màu nền lưới">
-                    ⚙ Tùy chỉnh
+                <button id="gridSettingsBtn" type="button" title="Tùy chỉnh lưới">
+                    ⚙ Lưới
                 </button>
 
             </div>
@@ -87,25 +80,6 @@
         </div>
 
         <div class="toolbar-right">
-
-            <div id="gridZoomControls" class="toolbar-group">
-
-                <label class="zoom-label">
-                    Zoom
-                    <input
-                        id="zoomRange"
-                        type="range"
-                        min="20"
-                        max="300"
-                        value="100">
-                </label>
-
-                <span id="zoomText">100%</span>
-
-                <button id="zoomFitBtn" class="zoom-quick-btn" type="button" title="Vừa màn hình">Fit</button>
-                <button id="zoom100Btn" class="zoom-quick-btn" type="button" title="Kích thước thật 100%">100%</button>
-
-            </div>
 
             <span id="imageCount">0 ảnh</span>
 
@@ -156,6 +130,26 @@
         <section
             id="previewWrapper"
             class="preview-wrapper">
+
+            <!-- Thanh Zoom nổi (góc dưới bên phải) -->
+            <div id="gridZoomControls" class="zoom-pill hidden">
+
+                <label class="zoom-label">
+                    Zoom
+                    <input
+                        id="zoomRange"
+                        type="range"
+                        min="20"
+                        max="300"
+                        value="100">
+                </label>
+
+                <span id="zoomText">100%</span>
+
+                <button id="zoomFitBtn" class="zoom-quick-btn" type="button" title="Vừa màn hình">Fit</button>
+                <button id="zoom100Btn" class="zoom-quick-btn" type="button" title="Kích thước thật 100%">100%</button>
+
+            </div>
 
             <div id="previewEmptyState" class="empty-dropzone">
                 <div class="empty-dropzone-icon">🖼</div>
@@ -310,10 +304,6 @@
 
                     <button id="overlayExportBtn" type="button">
                         💾 Xuất PNG
-                    </button>
-
-                    <button id="overlayCloseBtn" type="button">
-                        ✖ Đóng
                     </button>
 
                 </div>

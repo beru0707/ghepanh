@@ -248,7 +248,7 @@ body{
 
     border:1px solid var(--line);
 
-    padding:9px 16px;
+    padding:8px 12px;
 
     border-radius:6px;
 
@@ -260,7 +260,9 @@ body{
 
     font-weight:600;
 
-    font-size:13.5px;
+    font-size:13px;
+
+    white-space:nowrap;
 
     letter-spacing:.2px;
 
@@ -282,26 +284,6 @@ body{
     color:var(--gold-bright);
 
     box-shadow:0 0 0 1px rgba(201,162,75,.25) inset;
-
-}
-
-/* nút hành động chính: Ghép — nhấn vàng kim */
-
-#mergeBtn{
-
-    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
-
-    border-color:var(--gold);
-
-    color:#1a1408;
-
-}
-
-#mergeBtn:hover{
-
-    color:#1a1408;
-
-    box-shadow:0 0 16px rgba(201,162,75,.35);
 
 }
 
@@ -333,25 +315,45 @@ body{
 
 }
 
-.cols-field{
+.cols-control{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:3px 4px 3px 10px;
 
     background:var(--bg-panel-raised);
 
     border:1px solid var(--line);
 
-    cursor:default;
+    border-radius:6px;
+
+    color:var(--ink-dim);
+
+    font-size:13px;
 
     font-weight:500;
 
-    color:var(--ink-dim);
+    white-space:nowrap;
+
+    transition:.18s ease;
+
+}
+
+.cols-control:focus-within{
+
+    border-color:var(--gold);
 
 }
 
 #colsInput{
 
-    width:84px;
+    width:92px;
 
-    margin-left:8px;
+    margin-left:0;
 
     border-radius:5px;
 
@@ -409,9 +411,21 @@ body{
 
     font-weight:700;
 
+    font-size:13px;
+
     font-variant-numeric:tabular-nums;
 
     letter-spacing:.3px;
+
+    white-space:nowrap;
+
+    padding:5px 12px;
+
+    border-radius:999px;
+
+    background:rgba(201,162,75,.12);
+
+    border:1px solid var(--gold-dim);
 
 }
 
@@ -1462,14 +1476,6 @@ button:active{
 
 }
 
-#overlayCloseBtn:hover {
-
-    border-color: var(--danger);
-
-    color: var(--danger-bright);
-
-}
-
 .overlay-canvas-wrapper {
 
     flex: 1;
@@ -1478,9 +1484,9 @@ button:active{
 
     display: flex;
 
-    align-items: center;
+    align-items: flex-start;
 
-    justify-content: center;
+    justify-content: flex-start;
 
     background:
 
@@ -1516,15 +1522,21 @@ button:active{
 
     border-radius: 4px;
 
-    transform-origin: center center;
+    margin: auto;
 
-    transition: transform 0.05s ease-out;
+    flex-shrink: 0;
 
 }
 
 .overlay-empty-msg {
 
     position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
 
     color: var(--ink-faint);
 
@@ -2379,6 +2391,7 @@ button:active{
 =========================================== */
 
 .toolbar .zoom-quick-btn,
+.zoom-pill .zoom-quick-btn,
 .overlay-toolbar .zoom-quick-btn {
 
     padding: 5px 9px;
@@ -2394,6 +2407,7 @@ button:active{
 }
 
 .toolbar .zoom-quick-btn:hover,
+.zoom-pill .zoom-quick-btn:hover,
 .overlay-toolbar .zoom-quick-btn:hover {
 
     color: var(--gold-bright);
@@ -2482,5 +2496,219 @@ button:active{
     border-radius: 7px;
 
     padding: 3px;
+
+}
+
+
+/* ===========================================
+   TIỆN ÍCH CHUNG
+=========================================== */
+
+[hidden]{
+
+    display:none !important;
+
+}
+
+/* ===========================================
+   Ô SỐ CỘT: ẩn mũi tên spinner để hiện trọn chữ "Tự động"
+=========================================== */
+
+#colsInput{
+
+    -moz-appearance:textfield;
+
+    appearance:textfield;
+
+}
+
+#colsInput::-webkit-inner-spin-button,
+#colsInput::-webkit-outer-spin-button{
+
+    -webkit-appearance:none;
+
+    margin:0;
+
+}
+
+.toolbar .cols-control #autoGridBtn{
+
+    padding:2px 8px;
+
+    font-size:15px;
+
+    line-height:1.2;
+
+    border-radius:5px;
+
+}
+
+
+/* ===========================================
+   THANH ZOOM NỔI (góc dưới bên phải khung preview)
+=========================================== */
+
+.zoom-pill{
+
+    position:fixed;
+
+    right:24px;
+
+    bottom:44px;
+
+    z-index:50;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:6px 12px;
+
+    background:rgba(26,24,32,.9);
+
+    -webkit-backdrop-filter:blur(8px);
+
+    backdrop-filter:blur(8px);
+
+    border:1px solid var(--line);
+
+    border-radius:999px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+
+    white-space:nowrap;
+
+}
+
+/* khi bảng Tùy chỉnh lưới đang mở thì né sang trái, không đè lên bảng */
+
+.main:has(.grid-settings-panel:not(.hidden)) .zoom-pill{
+
+    right:284px;
+
+}
+
+.zoom-pill .zoom-label{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:12.5px;
+
+    color:var(--ink-dim);
+
+    font-weight:500;
+
+}
+
+.zoom-pill input[type=range]{
+
+    width:110px;
+
+    accent-color:var(--gold);
+
+}
+
+.zoom-pill #zoomText{
+
+    width:42px;
+
+    font-size:12.5px;
+
+}
+
+.zoom-pill .zoom-quick-btn{
+
+    background:linear-gradient(180deg, #2a2733, #221f2a);
+
+    border:1px solid var(--line);
+
+    border-radius:999px;
+
+    padding:4px 10px;
+
+    font-family:var(--font-body);
+
+    cursor:pointer;
+
+    white-space:nowrap;
+
+}
+
+
+/* ===========================================
+   OVERLAY — đồng bộ màu vàng kim cho thanh trượt
+=========================================== */
+
+.overlay-toolbar input[type=range]{
+
+    accent-color:var(--gold);
+
+}
+
+
+/* ===========================================
+   TOOLBAR: 1 hàng ở màn hình rộng, tự xuống dòng khi quá hẹp
+=========================================== */
+
+@media (max-width:1180px){
+
+    .toolbar{
+
+        height:auto;
+
+        min-height:64px;
+
+        flex-wrap:wrap;
+
+        padding:8px 16px;
+
+        row-gap:8px;
+
+    }
+
+    .toolbar-left{
+
+        flex-wrap:wrap;
+
+    }
+
+}
+
+
+/* ===========================================
+   TINH CHỈNH: toast không đè thanh zoom, header sidebar không rớt dòng
+=========================================== */
+
+.toast-container{
+
+    bottom:92px;
+
+}
+
+.sidebar-header{
+
+    gap:6px;
+
+}
+
+.sidebar-title{
+
+    white-space:nowrap;
+
+    font-size:11px;
+
+    letter-spacing:.4px;
+
+}
+
+.sidebar-clear-btn{
+
+    white-space:nowrap;
 
 }

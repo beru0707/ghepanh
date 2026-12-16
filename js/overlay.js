@@ -102,6 +102,14 @@ function openOverlay(){
 
     buildOverlaySelector();
 
+    // Ảnh nền cũ đã bị xóa khỏi danh sách -> chọn lại ảnh đầu (hoặc bỏ nền nếu hết ảnh)
+
+    if(overlayBackground && !files.includes(overlayBackground)){
+
+        overlayBackground = files[0] || null;
+
+    }
+
     if(
         !overlayBackground &&
         files.length > 0
@@ -128,7 +136,7 @@ function closeOverlay(){
 
     if(gridToolbarControls) gridToolbarControls.classList.remove("hidden");
 
-    if(gridZoomControls) gridZoomControls.classList.remove("hidden");
+    updateGridZoomVisibility();
 
     if(overlayBtn) overlayBtn.classList.remove("active");
 
@@ -145,7 +153,9 @@ if(gridModeBtn){
     gridModeBtn.addEventListener("click", closeOverlay);
 }
 
-overlayCloseBtn.addEventListener("click", closeOverlay);
+if(overlayCloseBtn){
+    overlayCloseBtn.addEventListener("click", closeOverlay);
+}
 
 /* ===========================================
 BACKGROUND
@@ -472,6 +482,7 @@ function renderOverlay(){
 
         overlayCanvas.width = 0;
         overlayCanvas.height = 0;
+        overlayCanvas.style.display = "none";
 
         if(overlayEmptyMsg){
             overlayEmptyMsg.classList.remove("hidden");
@@ -483,6 +494,8 @@ function renderOverlay(){
     if(overlayEmptyMsg){
         overlayEmptyMsg.classList.toggle("hidden", overlayLayers.length > 0);
     }
+
+    overlayCanvas.style.display = "";
 
     overlayCanvas.width = overlayBackground.width;
     overlayCanvas.height = overlayBackground.height;
@@ -831,8 +844,11 @@ ZOOM
 
 function applyOverlayZoom(){
 
-    overlayCanvas.style.transform =
-        `scale(${overlayZoom})`;
+    overlayCanvas.style.width =
+        (overlayCanvas.width * overlayZoom) + "px";
+
+    overlayCanvas.style.height =
+        (overlayCanvas.height * overlayZoom) + "px";
 }
 
 function isDeleteButtonHit(
