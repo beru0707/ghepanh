@@ -14,6 +14,12 @@ function renderSidebar() {
 
     sidebar.innerHTML = "";
 
+    if (typeof onFilesChanged === "function") {
+
+        onFilesChanged();
+
+    }
+
     if (files.length === 0) {
 
         const empty = document.createElement("p");
@@ -104,6 +110,29 @@ function renderSidebar() {
             selectedIndex = index;
 
         };
+
+
+        // ======================
+        // Double click: thêm làm lớp (chế độ Ghép chồng)
+        // ======================
+
+        item.addEventListener("dblclick", () => {
+
+            const overlayEl = document.getElementById("overlayWorkspace");
+
+            if (
+                overlayEl &&
+                !overlayEl.classList.contains("hidden") &&
+                typeof addOverlayLayerFromImage === "function"
+            ) {
+
+                addOverlayLayerFromImage(img, "Ảnh " + (index + 1));
+
+                setStatus("Đã thêm lớp Ảnh " + (index + 1));
+
+            }
+
+        });
 
         // ======================
         // Drag Start
