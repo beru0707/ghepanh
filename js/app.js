@@ -41,7 +41,32 @@ async function handleImageUpload(fileList){
 
     }
 
-    setStatus("Đã thêm " + list.length + " ảnh");
+        const overlayEl = document.getElementById("overlayWorkspace");
+
+    if(
+        overlayEl &&
+        !overlayEl.classList.contains("hidden") &&
+        files.length > 0 &&
+        (!overlayBackground || !files.includes(overlayBackground))
+    ){
+
+        overlayBackground = files[0];
+
+        if(typeof renderOverlayLayersList === "function"){
+
+            renderOverlayLayersList();
+
+        }
+
+        if(typeof renderOverlay === "function"){
+
+            renderOverlay();
+
+        }
+
+    }
+
+setStatus("Đã thêm " + list.length + " ảnh");
 
 }
 
@@ -84,30 +109,6 @@ if(emptyImageInput){
 /* ===========================================
    BUTTON
 =========================================== */
-
-mergeBtn.addEventListener(
-
-    "click",
-
-    ()=>{
-
-        if(
-
-            typeof mergeImages
-
-            ===
-
-            "function"
-
-        ){
-
-            mergeImages();
-
-        }
-
-    }
-
-);
 
 cropBtn.addEventListener(
 
@@ -479,3 +480,24 @@ document.addEventListener(
     }
 
 );
+
+
+/* ===========================================
+   NÚT TỰ ĐỘNG (↺) CHỈ HIỆN KHI ĐÃ ĐẶT SỐ CỘT THỦ CÔNG
+=========================================== */
+
+function updateAutoGridBtn(){
+
+    if(autoGridBtn){
+
+        autoGridBtn.hidden = (manualCols === null);
+
+    }
+
+}
+
+colsInput.addEventListener("change", updateAutoGridBtn);
+
+autoGridBtn.addEventListener("click", updateAutoGridBtn);
+
+updateAutoGridBtn();
