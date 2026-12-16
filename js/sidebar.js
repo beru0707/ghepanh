@@ -222,6 +222,12 @@ function renderSidebar() {
 
     });
 
+    if (typeof onFilesChanged === "function") {
+
+        onFilesChanged();
+
+    }
+
 }
 
 /* ===========================================
@@ -334,7 +340,15 @@ document.addEventListener(
 
         // Delete
 
-        if (e.key === "Delete") {
+        if (
+
+            e.key === "Delete" &&
+
+            !isOverlayMode() &&
+
+            !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)
+
+        ) {
 
             files.splice(
                 selectedIndex,

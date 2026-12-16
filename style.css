@@ -82,6 +82,10 @@ body{
 
 body{
 
+    display:flex;
+
+    flex-direction:column;
+
     background-image:
 
         radial-gradient(
@@ -113,7 +117,11 @@ body{
 
 .toolbar{
 
-    height:64px;
+    min-height:68px;
+
+    flex-wrap:wrap;
+
+    gap:8px 16px;
 
     display:flex;
 
@@ -121,7 +129,7 @@ body{
 
     align-items:center;
 
-    padding:0 24px;
+    padding:8px 24px;
 
     background:var(--bg-panel);
 
@@ -199,27 +207,7 @@ body{
 
 }
 
-/* nút hành động chính: Ghép — nhấn vàng kim */
-
-#mergeBtn{
-
-    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
-
-    border-color:var(--gold);
-
-    color:#1a1408;
-
-}
-
-#mergeBtn:hover{
-
-    color:#1a1408;
-
-    box-shadow:0 0 16px rgba(201,162,75,.35);
-
-}
-
-/* nút xuất file — nhấn tím huyền thoại */
+/* nút xuất file duy nhất — nhấn tím huyền thoại */
 
 #downloadBtn{
 
@@ -340,7 +328,9 @@ body{
 
     width:100%;
 
-    height:calc(100vh - 94px);
+    flex:1;
+
+    min-height:0;
 
 }
 
@@ -768,7 +758,7 @@ button:active{
 
     background: var(--bg-panel);
 
-    border-right: 1px solid var(--line);
+    border-left: 1px solid var(--line);
 
     display: flex;
 
@@ -954,32 +944,6 @@ button:active{
 
 }
 
-#overlayExportBtn {
-
-    background: linear-gradient(180deg, var(--violet-bright), var(--violet));
-
-    border-color: var(--violet);
-
-    color: #1c1326;
-
-}
-
-#overlayExportBtn:hover {
-
-    color: #1c1326;
-
-    box-shadow: 0 0 16px rgba(139,95,191,.4);
-
-}
-
-#overlayCloseBtn:hover {
-
-    border-color: var(--danger);
-
-    color: var(--danger-bright);
-
-}
-
 .overlay-canvas-wrapper {
 
     flex: 1;
@@ -988,9 +952,9 @@ button:active{
 
     display: flex;
 
-    align-items: center;
+    align-items: flex-start;
 
-    justify-content: center;
+    justify-content: flex-start;
 
     background:
 
@@ -1026,15 +990,21 @@ button:active{
 
     border-radius: 4px;
 
-    transform-origin: center center;
+    margin: auto;
 
-    transition: transform 0.05s ease-out;
+    flex-shrink: 0;
 
 }
 
 .overlay-empty-msg {
 
     position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
 
     color: var(--ink-faint);
 
@@ -1211,5 +1181,137 @@ button:active{
     text-align: center;
 
     padding: 20px 6px;
+
+}
+
+
+/* ===========================================
+   TAB CHẾ ĐỘ + NHÓM CÔNG CỤ
+=========================================== */
+
+.toolbar-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.toolbar-right .toolbar-group{
+
+    gap:12px;
+
+}
+
+/* công cụ riêng chế độ Lưới: ẩn khi ở Ghép chồng */
+
+body.mode-overlay .grid-only{
+
+    display:none !important;
+
+}
+
+.mode-tabs{
+
+    display:inline-flex;
+
+    border:1px solid var(--line);
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    background:var(--bg-panel-raised);
+
+}
+
+.toolbar .mode-tabs button{
+
+    border:none;
+
+    border-radius:0;
+
+    background:transparent;
+
+    color:var(--ink-dim);
+
+    padding:9px 16px;
+
+}
+
+.toolbar .mode-tabs button + button{
+
+    border-left:1px solid var(--line);
+
+}
+
+.toolbar .mode-tabs button:hover{
+
+    background:rgba(201,162,75,.08);
+
+    box-shadow:none;
+
+}
+
+.toolbar .mode-tabs button.active{
+
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+
+    color:#1a1408;
+
+}
+
+.toolbar .mode-tabs button.active:hover{
+
+    color:#1a1408;
+
+}
+
+
+/* ===========================================
+   OVERLAY — bố cục & panel layer
+=========================================== */
+
+.overlay-workspace{
+
+    min-width:0;
+
+    min-height:0;
+
+}
+
+.overlay-main-content{
+
+    min-height:0;
+
+}
+
+.overlay-layer-pct{
+
+    color:var(--ink-faint);
+
+    font-weight:500;
+
+    font-variant-numeric:tabular-nums;
+
+    margin-left:4px;
+
+}
+
+.overlay-layers-empty{
+
+    line-height:1.5;
+
+}
+
+@media (max-width:900px){
+
+    .overlay-sidebar{
+
+        width:180px;
+
+    }
 
 }

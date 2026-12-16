@@ -101,30 +101,6 @@ imageInput.addEventListener(
    BUTTON
 =========================================== */
 
-mergeBtn.addEventListener(
-
-    "click",
-
-    ()=>{
-
-        if(
-
-            typeof mergeImages
-
-            ===
-
-            "function"
-
-        ){
-
-            mergeImages();
-
-        }
-
-    }
-
-);
-
 cropBtn.addEventListener(
 
     "click",

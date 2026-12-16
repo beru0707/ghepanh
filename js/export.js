@@ -2,17 +2,9 @@
    EXPORT PNG
 =========================================== */
 
-function exportPNG(){
+function downloadCanvas(canvas, doneMessage){
 
-    if(!mergedCanvas){
-
-        alert("Chưa có ảnh để xuất. Hãy ghép ảnh trước.");
-
-        return;
-
-    }
-
-    mergedCanvas.toBlob(
+    canvas.toBlob(
 
         blob=>{
 
@@ -40,13 +32,56 @@ function exportPNG(){
 
             URL.revokeObjectURL(url);
 
-            setStatus("Đã lưu file PNG");
+            setStatus(doneMessage);
 
         },
 
         "image/png"
 
     );
+
+}
+
+
+/* Một nút xuất duy nhất: tự chọn canvas theo chế độ đang mở */
+
+function exportPNG(){
+
+    if(
+        typeof isOverlayMode==="function" &&
+        isOverlayMode()
+    ){
+
+        if(!overlayBackground){
+
+            alert("Chưa có ảnh nền để xuất. Hãy thêm ảnh trước.");
+
+            return;
+
+        }
+
+        // Vẽ lại không kèm khung chọn / nút xóa để file xuất sạch,
+        // toBlob chụp bitmap ngay lúc gọi nên vẽ lại khung sau đó là an toàn.
+
+        renderOverlay(false);
+
+        downloadCanvas(overlayCanvas, "Đã lưu file PNG (ghép chồng)");
+
+        renderOverlay(true);
+
+        return;
+
+    }
+
+    if(!mergedCanvas){
+
+        alert("Chưa có ảnh để xuất. Hãy thêm ảnh trước.");
+
+        return;
+
+    }
+
+    downloadCanvas(mergedCanvas, "Đã lưu file PNG");
 
 }
 

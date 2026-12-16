@@ -37,9 +37,6 @@ const preview =
 const cropBtn =
     document.getElementById("cropBtn");
 
-const mergeBtn =
-    document.getElementById("mergeBtn");
-
 const downloadBtn =
     document.getElementById("downloadBtn");
 
@@ -260,16 +257,6 @@ zoomRange.addEventListener(
         ){
 
             renderPreview();
-
-        }
-
-        if(
-            typeof applyOverlayZoom
-            ===
-            "function"
-        ){
-
-            applyOverlayZoom();
 
         }
 

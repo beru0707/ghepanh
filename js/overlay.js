@@ -20,6 +20,9 @@ let overlayZoom = 0.5;
 const overlayBtn =
     document.getElementById("overlayBtn");
 
+const gridModeBtn =
+    document.getElementById("gridModeBtn");
+
 const previewWrapper =
     document.getElementById("previewWrapper");
 
@@ -32,14 +35,14 @@ const overlayCanvas =
 const overlayCtx =
     overlayCanvas.getContext("2d");
 
+const overlayCanvasWrapper =
+    document.getElementById("overlayCanvasWrapper");
+
+const overlayEmptyMsg =
+    document.getElementById("overlayEmptyMsg");
+
 const overlayBgSelect =
     document.getElementById("overlayBgSelect");
-
-const overlayExportBtn =
-    document.getElementById("overlayExportBtn");
-
-const overlayCloseBtn =
-    document.getElementById("overlayCloseBtn");
 
 const overlayZoomRange =
     document.getElementById(
@@ -51,31 +54,89 @@ const overlayZoomText =
         "overlayZoomText"
     );
 
+const overlayFitBtn =
+    document.getElementById("overlayFitBtn");
+
+const overlayLayersList =
+    document.getElementById("overlayLayersList");
+
+const overlayLayerCount =
+    document.getElementById("overlayLayerCount");
+
 /* ===========================================
-OPEN
+MODE (Lưới <-> Ghép chồng)
 =========================================== */
+
+function isOverlayMode(){
+
+    return document.body.classList.contains(
+        "mode-overlay"
+    );
+}
+
+function setMode(mode){
+
+    const overlay = mode === "overlay";
+
+    document.body.classList.toggle(
+        "mode-overlay",
+        overlay
+    );
+
+    previewWrapper.classList.toggle(
+        "hidden",
+        overlay
+    );
+
+    overlayWorkspace.classList.toggle(
+        "hidden",
+        !overlay
+    );
+
+    gridModeBtn.classList.toggle(
+        "active",
+        !overlay
+    );
+
+    overlayBtn.classList.toggle(
+        "active",
+        overlay
+    );
+
+    gridModeBtn.setAttribute(
+        "aria-selected",
+        String(!overlay)
+    );
+
+    overlayBtn.setAttribute(
+        "aria-selected",
+        String(overlay)
+    );
+
+    dragLayer = null;
+    resizingLayer = null;
+
+    if(overlay){
+
+        ensureOverlayBackground();
+
+        buildOverlaySelector();
+
+        renderOverlay();
+
+        renderLayersList();
+
+        setStatus("Chế độ ghép chồng");
+
+    }else{
+
+        setStatus("Chế độ lưới");
+    }
+}
 
 function openOverlay(){
 
-    previewWrapper.classList.add(
-        "hidden"
-    );
-
-    overlayWorkspace.classList.remove(
-        "hidden"
-    );
-
-    buildOverlaySelector();
-
-    if(
-        !overlayBackground &&
-        files.length > 0
-    ){
-        overlayBackground =
-            files[0];
-    }
-
-    renderOverlay();
+    setMode("overlay");
 }
 
 overlayBtn.addEventListener(
@@ -83,26 +144,44 @@ overlayBtn.addEventListener(
     openOverlay
 );
 
-/* ===========================================
-CLOSE
-=========================================== */
-
-overlayCloseBtn.addEventListener(
+gridModeBtn.addEventListener(
     "click",
     ()=>{
-        overlayWorkspace.classList.add(
-            "hidden"
-        );
-
-        previewWrapper.classList.remove(
-            "hidden"
-        );
+        setMode("grid");
     }
 );
+
+/* Được sidebar gọi mỗi khi danh sách ảnh thay đổi */
+
+function onFilesChanged(){
+
+    if(!isOverlayMode()) return;
+
+    ensureOverlayBackground();
+
+    buildOverlaySelector();
+
+    renderOverlay();
+}
 
 /* ===========================================
 BACKGROUND
 =========================================== */
+
+function ensureOverlayBackground(){
+
+    if(
+        overlayBackground &&
+        files.includes(overlayBackground)
+    ){
+        return;
+    }
+
+    overlayBackground =
+        files.length > 0
+            ? files[0]
+            : null;
+}
 
 function buildOverlaySelector(){
 
@@ -119,6 +198,14 @@ function buildOverlaySelector(){
             );
         }
     );
+
+    const current =
+        files.indexOf(overlayBackground);
+
+    if(current >= 0){
+
+        overlayBgSelect.value = current;
+    }
 }
 
 overlayBgSelect.addEventListener(
@@ -140,10 +227,33 @@ overlayBgSelect.addEventListener(
 RENDER
 =========================================== */
 
-function renderOverlay(){
+function updateOverlayEmptyMsg(){
 
-    if(!overlayBackground)
+    if(overlayBackground){
+
+        overlayEmptyMsg.classList.add("hidden");
+
         return;
+    }
+
+    overlayEmptyMsg.textContent =
+        "Chưa có ảnh nào. Hãy thêm ảnh ở danh sách bên trái, ảnh đầu tiên sẽ làm ảnh nền.";
+
+    overlayEmptyMsg.classList.remove("hidden");
+}
+
+function renderOverlay(withHandles = true){
+
+    updateOverlayEmptyMsg();
+
+    if(!overlayBackground){
+
+        overlayCanvas.style.display = "none";
+
+        return;
+    }
+
+    overlayCanvas.style.display = "";
 
     overlayCanvas.width =
         overlayBackground.width;
@@ -165,7 +275,7 @@ function renderOverlay(){
     );
 
     overlayLayers.forEach(
-        (layer,index)=>{
+        layer=>{
 
             overlayCtx.globalAlpha =
                 layer.opacity;
@@ -177,67 +287,403 @@ function renderOverlay(){
                 layer.width,
                 layer.height
             );
-
-            overlayCtx.strokeStyle =
-                "#00a2ff";
-
-            overlayCtx.lineWidth = 2;
-
-            if(index === editingLayer){
-
-                overlayCtx.strokeStyle =
-                    "#00a2ff";
-
-                overlayCtx.lineWidth = 2;
-
-                overlayCtx.strokeRect(
-                    layer.x,
-                    layer.y,
-                    layer.width,
-                    layer.height
-                );
-
-                overlayCtx.fillStyle =
-                    "#00a2ff";
-
-                overlayCtx.fillRect(
-                    layer.x + layer.width - 6,
-                    layer.y + layer.height - 6,
-                    12,
-                    12
-                );
-
-                overlayCtx.fillStyle =
-                    "#ff3b30";
-
-                overlayCtx.beginPath();
-
-                overlayCtx.arc(
-                    layer.x + layer.width,
-                    layer.y,
-                    10,
-                    0,
-                    Math.PI * 2
-                );
-
-                overlayCtx.fill();
-
-                overlayCtx.fillStyle =
-                    "#ffffff";
-
-                overlayCtx.fillText(
-                    "×",
-                    layer.x + layer.width - 3,
-                    layer.y + 4
-                );
-            }
         }
     );
 
     overlayCtx.globalAlpha = 1;
 
+    // Khung chọn vẽ sau cùng để không bị layer phía trên che mất
+
+    const layer =
+        overlayLayers[editingLayer];
+
+    if(withHandles && layer){
+
+        overlayCtx.strokeStyle =
+            "#00a2ff";
+
+        overlayCtx.lineWidth = 2;
+
+        overlayCtx.strokeRect(
+            layer.x,
+            layer.y,
+            layer.width,
+            layer.height
+        );
+
+        overlayCtx.fillStyle =
+            "#00a2ff";
+
+        overlayCtx.fillRect(
+            layer.x + layer.width - 6,
+            layer.y + layer.height - 6,
+            12,
+            12
+        );
+
+        overlayCtx.fillStyle =
+            "#ff3b30";
+
+        overlayCtx.beginPath();
+
+        overlayCtx.arc(
+            layer.x + layer.width,
+            layer.y,
+            10,
+            0,
+            Math.PI * 2
+        );
+
+        overlayCtx.fill();
+
+        overlayCtx.fillStyle =
+            "#ffffff";
+
+        overlayCtx.font =
+            "bold 14px sans-serif";
+
+        overlayCtx.textAlign =
+            "center";
+
+        overlayCtx.textBaseline =
+            "middle";
+
+        overlayCtx.fillText(
+            "×",
+            layer.x + layer.width,
+            layer.y
+        );
+    }
+
     applyOverlayZoom();
 }
+
+/* ===========================================
+LAYER LIST (panel bên phải)
+=========================================== */
+
+function highlightLayerItem(){
+
+    overlayLayersList
+        .querySelectorAll(".overlay-layer-item")
+        .forEach(el=>{
+
+            el.classList.toggle(
+                "selected",
+                Number(el.dataset.index) === editingLayer
+            );
+        });
+}
+
+function selectLayer(index){
+
+    editingLayer = index;
+
+    selectedLayer = index;
+
+    renderOverlay();
+
+    highlightLayerItem();
+}
+
+function removeLayer(index){
+
+    if(
+        index < 0 ||
+        index >= overlayLayers.length
+    ){
+        return;
+    }
+
+    overlayLayers.splice(index, 1);
+
+    if(editingLayer === index){
+
+        editingLayer = -1;
+
+    }else if(editingLayer > index){
+
+        editingLayer--;
+    }
+
+    selectedLayer = editingLayer;
+
+    dragLayer = null;
+    resizingLayer = null;
+
+    renderOverlay();
+
+    renderLayersList();
+
+    setStatus("Đã xóa ảnh phụ");
+}
+
+// delta = +1: đưa lên trên, -1: đưa xuống dưới
+
+function moveLayer(index, delta){
+
+    const target = index + delta;
+
+    if(
+        target < 0 ||
+        target >= overlayLayers.length
+    ){
+        return;
+    }
+
+    const current =
+        overlayLayers[editingLayer];
+
+    const tmp =
+        overlayLayers[index];
+
+    overlayLayers[index] =
+        overlayLayers[target];
+
+    overlayLayers[target] = tmp;
+
+    editingLayer =
+        current
+            ? overlayLayers.indexOf(current)
+            : -1;
+
+    selectedLayer = editingLayer;
+
+    renderOverlay();
+
+    renderLayersList();
+}
+
+function renderLayersList(){
+
+    overlayLayerCount.textContent =
+        overlayLayers.length;
+
+    overlayLayersList.innerHTML = "";
+
+    if(overlayLayers.length === 0){
+
+        const empty =
+            document.createElement("div");
+
+        empty.className =
+            "overlay-layers-empty";
+
+        empty.textContent =
+            "Chưa có layer nào. Kéo ảnh từ danh sách bên trái thả vào khung ghép.";
+
+        overlayLayersList.appendChild(empty);
+
+        return;
+    }
+
+    // Layer trên cùng hiển thị đầu danh sách
+
+    for(
+        let i = overlayLayers.length - 1;
+        i >= 0;
+        i--
+    ){
+
+        const layer =
+            overlayLayers[i];
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "overlay-layer-item";
+
+        item.dataset.index = i;
+
+        if(i === editingLayer){
+
+            item.classList.add("selected");
+        }
+
+        item.addEventListener(
+            "click",
+            ()=>{
+                selectLayer(i);
+            }
+        );
+
+        // Thumbnail
+
+        const thumb =
+            document.createElement("img");
+
+        thumb.className =
+            "overlay-layer-thumb";
+
+        thumb.src =
+            layer.image.src;
+
+        thumb.draggable = false;
+
+        // Tên + độ mờ
+
+        const info =
+            document.createElement("div");
+
+        info.className =
+            "overlay-layer-info";
+
+        const name =
+            document.createElement("div");
+
+        name.className =
+            "overlay-layer-name";
+
+        name.textContent =
+            layer.name + " ";
+
+        const pct =
+            document.createElement("span");
+
+        pct.className =
+            "overlay-layer-pct";
+
+        pct.textContent =
+            Math.round(layer.opacity * 100) + "%";
+
+        name.appendChild(pct);
+
+        const slider =
+            document.createElement("input");
+
+        slider.type = "range";
+
+        slider.min = 5;
+
+        slider.max = 100;
+
+        slider.value =
+            Math.round(layer.opacity * 100);
+
+        slider.className =
+            "overlay-layer-opacity";
+
+        slider.title = "Độ mờ";
+
+        slider.addEventListener(
+            "pointerdown",
+            ()=>{
+
+                // Chọn layer nhưng không dựng lại danh sách để không ngắt thao tác kéo
+
+                if(editingLayer !== i){
+
+                    selectLayer(i);
+                }
+            }
+        );
+
+        slider.addEventListener(
+            "click",
+            e=>{
+                e.stopPropagation();
+            }
+        );
+
+        slider.addEventListener(
+            "input",
+            ()=>{
+
+                layer.opacity =
+                    Number(slider.value) / 100;
+
+                pct.textContent =
+                    slider.value + "%";
+
+                renderOverlay();
+            }
+        );
+
+        info.appendChild(name);
+
+        info.appendChild(slider);
+
+        // Nút thao tác
+
+        const actions =
+            document.createElement("div");
+
+        actions.className =
+            "overlay-layer-actions";
+
+        const makeBtn = (
+            text,
+            title,
+            className,
+            handler
+        )=>{
+
+            const btn =
+                document.createElement("button");
+
+            btn.textContent = text;
+
+            btn.title = title;
+
+            if(className){
+
+                btn.className = className;
+            }
+
+            btn.addEventListener(
+                "click",
+                e=>{
+
+                    e.stopPropagation();
+
+                    handler();
+                }
+            );
+
+            return btn;
+        };
+
+        actions.appendChild(
+            makeBtn(
+                "▲",
+                "Đưa lên trên",
+                "ol-up",
+                ()=>moveLayer(i, 1)
+            )
+        );
+
+        actions.appendChild(
+            makeBtn(
+                "▼",
+                "Đưa xuống dưới",
+                "ol-down",
+                ()=>moveLayer(i, -1)
+            )
+        );
+
+        actions.appendChild(
+            makeBtn(
+                "✖",
+                "Xóa layer",
+                "ol-remove",
+                ()=>removeLayer(i)
+            )
+        );
+
+        item.appendChild(thumb);
+
+        item.appendChild(info);
+
+        item.appendChild(actions);
+
+        overlayLayersList.appendChild(item);
+    }
+}
+
+/* ===========================================
+DROP ẢNH TỪ SIDEBAR LÊN CANVAS
+=========================================== */
 
 overlayCanvas.addEventListener(
     "dragover",
@@ -252,12 +698,17 @@ overlayCanvas.addEventListener(
 
         e.preventDefault();
 
-        const imageIndex =
-            Number(
-                e.dataTransfer.getData(
-                    "image-index"
-                )
+        const raw =
+            e.dataTransfer.getData(
+                "image-index"
             );
+
+        // Thả file từ ngoài vào thì không có image-index, bỏ qua
+
+        if(raw === "") return;
+
+        const imageIndex =
+            Number(raw);
 
         const img =
             files[imageIndex];
@@ -279,6 +730,9 @@ overlayCanvas.addEventListener(
 
             image: img,
 
+            name:
+                "Ảnh " + (imageIndex + 1),
+
             x,
 
             y,
@@ -292,9 +746,22 @@ overlayCanvas.addEventListener(
             opacity: 1
         });
 
+        editingLayer =
+            overlayLayers.length - 1;
+
+        selectedLayer = editingLayer;
+
         renderOverlay();
+
+        renderLayersList();
+
+        setStatus("Đã thêm ảnh phụ");
     }
 );
+
+/* ===========================================
+KÉO / RESIZE LAYER
+=========================================== */
 
 function isResizeHandleHit(
     layer,
@@ -308,7 +775,25 @@ function isResizeHandleHit(
         y >= layer.y + layer.height - 12 &&
         y <= layer.y + layer.height + 12
     );
-}   
+}
+
+function isDeleteButtonHit(
+    layer,
+    x,
+    y
+){
+
+    const dx =
+        x - (layer.x + layer.width);
+
+    const dy =
+        y - layer.y;
+
+    return (
+        dx * dx +
+        dy * dy
+    ) <= 100;
+}
 
 overlayCanvas.addEventListener(
     "mousedown",
@@ -343,10 +828,7 @@ overlayCanvas.addEventListener(
                     my
                 )
             ){
-                overlayLayers.splice(i,1);
-                editingLayer = -1;
-                selectedLayer = -1;
-                renderOverlay();
+                removeLayer(i);
                 return;
             }
 
@@ -359,7 +841,6 @@ overlayCanvas.addEventListener(
                 )
             ){
                 resizingLayer = layer;
-                selectedLayer = i;
                 return;
             }
 
@@ -380,56 +861,31 @@ overlayCanvas.addEventListener(
                 offsetY =
                     my - layer.y;
 
+                // Một lần bấm là chọn layer (hiện khung chỉnh + sáng dòng trong danh sách)
+
+                if(editingLayer !== i){
+
+                    selectLayer(i);
+                }
+
                 break;
             }
         }
 
-        // click vùng trống
-        if(!hitLayer){
+        // click vùng trống -> bỏ chọn
+
+        if(
+            !hitLayer &&
+            editingLayer !== -1
+        ){
 
             editingLayer = -1;
 
+            selectedLayer = -1;
+
             renderOverlay();
-        }
-    }
-);
 
-overlayCanvas.addEventListener(
-    "dblclick",
-    e=>{
-
-        const rect =
-            overlayCanvas.getBoundingClientRect();
-
-        const mx =
-            (e.clientX - rect.left) / overlayZoom;
-
-        const my =
-            (e.clientY - rect.top) / overlayZoom;
-
-        for(
-            let i =
-                overlayLayers.length - 1;
-            i >= 0;
-            i--
-        ){
-
-            const layer =
-                overlayLayers[i];
-
-            if(
-                mx >= layer.x &&
-                mx <= layer.x + layer.width &&
-                my >= layer.y &&
-                my <= layer.y + layer.height
-            ){
-
-                editingLayer = i;
-
-                renderOverlay();
-
-                return;
-            }
+            highlightLayerItem();
         }
     }
 );
@@ -493,64 +949,107 @@ window.addEventListener(
 );
 
 /* ===========================================
-EXPORT
-=========================================== */
-
-overlayExportBtn.addEventListener(
-    "click",
-    ()=>{
-
-        const a =
-            document.createElement(
-                "a"
-            );
-
-        a.href =
-            overlayCanvas.toDataURL(
-                "image/png"
-            );
-
-        a.download = 
-            "merged-" + Date.now() + ".png";
-
-        a.click();
-    }
-);
-
-/* ===========================================
 ZOOM
+Đổi kích thước hiển thị của canvas (không dùng transform)
+để khung cuộn và căn giữa đúng ở mọi mức zoom.
 =========================================== */
 
 function applyOverlayZoom(){
 
-    overlayCanvas.style.transform =
-        `scale(${overlayZoom})`;
+    overlayCanvas.style.width =
+        (overlayCanvas.width * overlayZoom) + "px";
+
+    overlayCanvas.style.height =
+        (overlayCanvas.height * overlayZoom) + "px";
 }
 
-function isDeleteButtonHit(
-    layer,
-    x,
-    y
-){
+function setOverlayZoom(percent){
 
-    const dx =
-        x - (layer.x + layer.width);
+    percent =
+        Math.min(
+            300,
+            Math.max(
+                20,
+                Math.round(percent)
+            )
+        );
 
-    const dy =
-        y - layer.y;
+    overlayZoom = percent / 100;
 
-    return (
-        dx * dx +
-        dy * dy
-    ) <= 100;
+    overlayZoomRange.value = percent;
+
+    overlayZoomText.textContent =
+        percent + "%";
+
+    applyOverlayZoom();
 }
+
+overlayZoomRange.addEventListener(
+    "input",
+    ()=>{
+        setOverlayZoom(
+            Number(overlayZoomRange.value)
+        );
+    }
+);
+
+overlayFitBtn.addEventListener(
+    "click",
+    ()=>{
+
+        if(!overlayBackground) return;
+
+        const style =
+            getComputedStyle(
+                overlayCanvasWrapper
+            );
+
+        const availW =
+            overlayCanvasWrapper.clientWidth
+            - parseFloat(style.paddingLeft)
+            - parseFloat(style.paddingRight);
+
+        const availH =
+            overlayCanvasWrapper.clientHeight
+            - parseFloat(style.paddingTop)
+            - parseFloat(style.paddingBottom);
+
+        const fit =
+            Math.min(
+                availW / overlayCanvas.width,
+                availH / overlayCanvas.height
+            );
+
+        setOverlayZoom(
+            Math.floor(fit * 100)
+        );
+    }
+);
+
+/* ===========================================
+DELETE KEY
+=========================================== */
 
 document.addEventListener(
     "keydown",
     e=>{
 
         if(
-            e.key !== "Delete"
+            e.key !== "Delete" ||
+            !isOverlayMode()
+        ){
+            return;
+        }
+
+        const t = e.target;
+
+        if(
+            t.tagName === "TEXTAREA" ||
+            t.tagName === "SELECT" ||
+            (
+                t.tagName === "INPUT" &&
+                t.type !== "range"
+            )
         ){
             return;
         }
@@ -561,26 +1060,6 @@ document.addEventListener(
             return;
         }
 
-        overlayLayers.splice(
-            selectedLayer,
-            1
-        );
-
-        selectedLayer = -1;
-
-        renderOverlay();
-    }
-);
-
-overlayZoomRange.addEventListener(
-    "input",
-    ()=>{
-        overlayZoom =
-            overlayZoomRange.value / 100;
-
-        overlayZoomText.textContent =
-            overlayZoomRange.value + "%";
-
-        applyOverlayZoom();
+        removeLayer(selectedLayer);
     }
 );
