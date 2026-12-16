@@ -283,6 +283,18 @@ function renderSidebar() {
         splitBtn.ondragstart = (e) => e.preventDefault();
         item.appendChild(splitBtn);
 
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "split-btn dl-btn";
+        dlBtn.textContent = "⬇";
+        dlBtn.title = "Tải ảnh này (PNG, giữ nguyên độ phân giải)";
+        dlBtn.onclick = (e) => {
+            e.stopPropagation();
+            downloadSingleImage(index);
+        };
+        dlBtn.ondragstart = (e) => e.preventDefault();
+        item.appendChild(dlBtn);
+
         sidebar.appendChild(item);
 
     });
@@ -478,3 +490,45 @@ document.addEventListener(
     }
 
 );
+
+/* ===========================================
+   Tải riêng từng ảnh (ảnh đã cắt nếu có, ngược lại ảnh gốc)
+=========================================== */
+
+function downloadSingleImage(index) {
+
+    const src = (croppedImages.length > index && croppedImages[index])
+        ? croppedImages[index]
+        : files[index];
+
+    if (!src) return;
+
+    const w = src.naturalWidth || src.width;
+    const h = src.naturalHeight || src.height;
+
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    c.getContext("2d").drawImage(src, 0, 0, w, h);
+
+    c.toBlob(blob => {
+
+        if (!blob) {
+            showToast("Không tải được ảnh");
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "anh-" + String(index + 1).padStart(2, "0") + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast("Đã tải ảnh " + (index + 1) + " (" + w + "×" + h + "px)");
+
+    }, "image/png");
+
+}

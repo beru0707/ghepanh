@@ -2754,3 +2754,5 @@ button:active{
     cursor:pointer;
 }
 .split-check input{accent-color:#e0b04a;margin-top:2px}
+
+.thumb-item .dl-btn{right:auto;left:6px}
