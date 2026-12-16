@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Image Merger Pro</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- Toolbar -->
+    <!-- ========================= -->
+
+    <header class="toolbar">
+
+        <div class="toolbar-left">
+
+            <label class="btn">
+
+                📂 Thêm ảnh
+
+                <input
+                    id="imageInput"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    hidden>
+
+            </label>
+
+            <button id="cropBtn">
+                ✂ Crop
+            </button>
+
+            <button id="mergeBtn">
+                🖼 Ghép
+            </button>
+
+            <button id="overlayBtn">
+                🧩 Ghép chồng
+            </button>
+
+            <button id="downloadBtn">
+                💾 PNG
+            </button>
+
+            <label class="btn cols-field">
+
+                Số cột
+
+                <input
+                    id="colsInput"
+                    type="number"
+                    min="1"
+                    max="20"
+                    placeholder="Tự động">
+
+            </label>
+
+            <button id="autoGridBtn">
+                🔄 Tự động
+            </button>
+
+        </div>
+
+        <div class="toolbar-right">
+
+            <label>
+
+                Zoom
+
+                <input
+                    id="zoomRange"
+                    type="range"
+                    min="20"
+                    max="300"
+                    value="100">
+
+            </label>
+
+            <span id="zoomText">
+
+                100%
+
+            </span>
+
+            <span id="imageCount">
+
+                0 ảnh
+
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- ========================= -->
+    <!-- Main -->
+    <!-- ========================= -->
+
+    <main class="main">
+
+        <!-- ===================== -->
+        <!-- Sidebar -->
+        <!-- ===================== -->
+
+        <aside
+            id="sidebar"
+            class="sidebar">
+
+        </aside>
+
+        <!-- ===================== -->
+        <!-- Preview (chế độ Ghép lưới) -->
+        <!-- ===================== -->
+
+        <section
+            id="previewWrapper"
+            class="preview-wrapper">
+
+            <canvas
+                id="preview">
+            </canvas>
+
+        </section>
+
+        <!-- ===================== -->
+        <!-- Overlay workspace (chế độ Ghép chồng) -->
+        <!-- ===================== -->
+
+        <section
+            id="overlayWorkspace"
+            class="overlay-workspace hidden">
+
+            <!-- Khung xem & Thao tác chính ở giữa -->
+            <div class="overlay-main-content">
+
+                <!-- Control Bar trên cùng màn hình thao tác -->
+                <div class="overlay-toolbar">
+
+                    <label>
+                        Ảnh nền
+                        <select id="overlayBgSelect"></select>
+                    </label>
+
+                    <label> 
+                        Zoom
+                        <input
+                            id="overlayZoomRange"
+                            type="range"
+                            min="20"
+                            max="300"
+                            value="50">
+
+                    </label>
+                    <span id="overlayZoomText">
+                        50%
+                    </span>
+
+                    <span class="overlay-toolbar-spacer"></span>
+
+                    <button id="overlayExportBtn">
+                        💾 Xuất PNG
+                    </button>
+
+                    <button id="overlayCloseBtn">
+                        ✖ Đóng
+                    </button>
+
+                </div>
+
+                <!-- Khung chứa Canvas chính giữa (Có Zoom & Scroll) -->
+                <div
+                    id="overlayCanvasWrapper"
+                    class="overlay-canvas-wrapper">
+
+                    <canvas id="overlayCanvas"></canvas>
+
+                    <p
+                        id="overlayEmptyMsg"
+                        class="overlay-empty-msg hidden">
+                        Chưa có ảnh phụ nào. Chọn ảnh phụ rồi bấm "➕ Thêm ảnh phụ" để bắt đầu ghép.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================= -->
+    <!-- Status -->
+    <!-- ========================= -->
+
+    <footer class="statusbar">
+
+        <span id="statusText">
+
+            Sẵn sàng
+
+        </span>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- Scripts -->
+    <!-- ========================= -->
+
+    <script src="js/utils.js"></script>
+
+    <script src="js/sidebar.js"></script>
+
+    <script src="js/crop.js"></script>
+
+    <script src="js/merge.js"></script>
+
+    <script src="js/overlay.js"></script>
+
+    <script src="js/preview.js"></script>
+
+    <script src="js/drag.js"></script>
+
+    <script src="js/export.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
