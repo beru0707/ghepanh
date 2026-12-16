@@ -151,6 +151,14 @@ function updateImageCount(){
 
     }
 
+    const zipBtn = document.getElementById("downloadZipBtn");
+
+    if(zipBtn){
+
+        zipBtn.hidden = files.length === 0;
+
+    }
+
     if(previewEmptyState){
 
         previewEmptyState.classList.toggle("hidden", files.length > 0);

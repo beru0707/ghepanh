@@ -495,13 +495,15 @@ document.addEventListener(
    Tải riêng từng ảnh (ảnh đã cắt nếu có, ngược lại ảnh gốc)
 =========================================== */
 
-function downloadSingleImage(index) {
+function getExportSource(index) {
 
-    const src = (croppedImages.length > index && croppedImages[index])
+    return (croppedImages.length > index && croppedImages[index])
         ? croppedImages[index]
         : files[index];
 
-    if (!src) return;
+}
+
+function imageToPngBlob(src) {
 
     const w = src.naturalWidth || src.width;
     const h = src.naturalHeight || src.height;
@@ -511,24 +513,178 @@ function downloadSingleImage(index) {
     c.height = h;
     c.getContext("2d").drawImage(src, 0, 0, w, h);
 
-    c.toBlob(blob => {
-
-        if (!blob) {
-            showToast("Không tải được ảnh");
-            return;
-        }
-
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "anh-" + String(index + 1).padStart(2, "0") + ".png";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        showToast("Đã tải ảnh " + (index + 1) + " (" + w + "×" + h + "px)");
-
-    }, "image/png");
+    return new Promise(resolve => c.toBlob(b => resolve({ blob: b, w, h }), "image/png"));
 
 }
+
+function triggerBlobDownload(blob, name) {
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+function exportImageName(index) {
+
+    return "anh-" + String(index + 1).padStart(2, "0") + ".png";
+
+}
+
+async function downloadSingleImage(index) {
+
+    const src = getExportSource(index);
+
+    if (!src) return;
+
+    const { blob, w, h } = await imageToPngBlob(src);
+
+    if (!blob) {
+        showToast("Không tải được ảnh");
+        return;
+    }
+
+    triggerBlobDownload(blob, exportImageName(index));
+
+    showToast("Đã tải ảnh " + (index + 1) + " (" + w + "×" + h + "px)");
+
+}
+
+/* ===========================================
+   Tải tất cả (ZIP, không nén - PNG vốn đã nén)
+=========================================== */
+
+const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+    }
+    return t;
+})();
+
+function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// entries: [{name, data:Uint8Array}] -> Blob (ZIP, method 0 = store)
+function buildZip(entries) {
+
+    const enc = new TextEncoder();
+    const d = new Date();
+    const dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    const dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+
+    const parts = [];
+    const central = [];
+    let offset = 0;
+
+    for (const e of entries) {
+
+        const name = enc.encode(e.name);
+        const crc = crc32(e.data);
+        const size = e.data.length;
+
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true);
+        lh.setUint16(4, 20, true);
+        lh.setUint16(6, 0x0800, true);
+        lh.setUint16(8, 0, true);
+        lh.setUint16(10, dosTime, true);
+        lh.setUint16(12, dosDate, true);
+        lh.setUint32(14, crc, true);
+        lh.setUint32(18, size, true);
+        lh.setUint32(22, size, true);
+        lh.setUint16(26, name.length, true);
+        lh.setUint16(28, 0, true);
+        parts.push(lh.buffer, name, e.data);
+
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true);
+        ch.setUint16(4, 20, true);
+        ch.setUint16(6, 20, true);
+        ch.setUint16(8, 0x0800, true);
+        ch.setUint16(10, 0, true);
+        ch.setUint16(12, dosTime, true);
+        ch.setUint16(14, dosDate, true);
+        ch.setUint32(16, crc, true);
+        ch.setUint32(20, size, true);
+        ch.setUint32(24, size, true);
+        ch.setUint16(28, name.length, true);
+        ch.setUint32(42, offset, true);
+        central.push(ch.buffer, name);
+
+        offset += 30 + name.length + size;
+
+    }
+
+    const cdSize = central.reduce((s, p) => s + (p.byteLength ?? p.length), 0);
+
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, entries.length, true);
+    end.setUint16(10, entries.length, true);
+    end.setUint32(12, cdSize, true);
+    end.setUint32(16, offset, true);
+
+    return new Blob([...parts, ...central, end.buffer], { type: "application/zip" });
+
+}
+
+let zipBusy = false;
+
+async function downloadAllImagesZip() {
+
+    if (zipBusy || files.length === 0) return;
+
+    zipBusy = true;
+    const btn = document.getElementById("downloadZipBtn");
+    if (btn) btn.disabled = true;
+    setStatus("Đang nén ZIP...");
+
+    try {
+
+        const entries = [];
+        const n = croppedImages.length > 0 ? croppedImages.length : files.length;
+
+        for (let i = 0; i < n; i++) {
+
+            const src = getExportSource(i);
+            if (!src) continue;
+
+            const { blob } = await imageToPngBlob(src);
+            entries.push({
+                name: exportImageName(i),
+                data: new Uint8Array(await blob.arrayBuffer())
+            });
+
+        }
+
+        triggerBlobDownload(buildZip(entries), "anh-tach-rieng.zip");
+        showToast("Đã tải ZIP gồm " + entries.length + " ảnh");
+        setStatus("Đã tải ZIP");
+
+    } catch (err) {
+
+        console.error(err);
+        showToast("Tải ZIP thất bại");
+
+    } finally {
+
+        zipBusy = false;
+        if (btn) btn.disabled = false;
+
+    }
+
+}
+
+document.getElementById("downloadZipBtn")
+    ?.addEventListener("click", downloadAllImagesZip);
