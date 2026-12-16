@@ -83,7 +83,6 @@ function openOverlay(){
 
     previewWrapper.classList.add("hidden");
 
-    if(sidebarPanel) sidebarPanel.classList.add("hidden");
 
     const gridSettingsPanel = document.getElementById("gridSettingsPanel");
     if(gridSettingsPanel) gridSettingsPanel.classList.add("hidden");
@@ -132,7 +131,6 @@ function closeOverlay(){
 
     previewWrapper.classList.remove("hidden");
 
-    if(sidebarPanel) sidebarPanel.classList.remove("hidden");
 
     if(gridToolbarControls) gridToolbarControls.classList.remove("hidden");
 
@@ -200,6 +198,14 @@ function buildOverlaySelector(){
             }
         }
     );
+
+    const bgIndex = files.indexOf(overlayBackground);
+
+    if(bgIndex >= 0){
+
+        overlayBgSelect.value = bgIndex;
+
+    }
 
     if(overlayLayerSelect && files.length > 1){
         overlayLayerSelect.value = "1";
@@ -944,4 +950,48 @@ if(overlayCanvasWrapper){
         const delta = e.deltaY < 0 ? 10 : -10;
         setOverlayZoom(Number(overlayZoomRange.value) + delta);
     }, { passive: false });
+}
+
+
+/* ===========================================
+   ĐỒNG BỘ KHI DANH SÁCH ẢNH (CỘT TRÁI) THAY ĐỔI
+   Được renderSidebar() gọi mỗi khi thêm / xóa / đổi chỗ ảnh.
+=========================================== */
+
+function onFilesChanged(){
+
+    if(overlayWorkspace.classList.contains("hidden")) return;
+
+    // giữ lại ảnh đang chọn trong ô "thêm lớp" nếu còn hợp lệ
+
+    const prevLayerPick = overlayLayerSelect ? overlayLayerSelect.value : "";
+
+    if(overlayBackground && !files.includes(overlayBackground)){
+
+        overlayBackground = null;
+
+    }
+
+    if(!overlayBackground && files.length > 0){
+
+        overlayBackground = files[0];
+
+    }
+
+    buildOverlaySelector();
+
+    if(
+        overlayLayerSelect &&
+        prevLayerPick !== "" &&
+        Number(prevLayerPick) < files.length
+    ){
+
+        overlayLayerSelect.value = prevLayerPick;
+
+    }
+
+    renderOverlayLayersList();
+
+    renderOverlay();
+
 }

@@ -254,28 +254,7 @@
             id="overlayWorkspace"
             class="overlay-workspace hidden">
 
-            <!-- Sidebar quản lý lớp bên trái -->
-            <aside class="overlay-sidebar">
-
-                <div class="overlay-sidebar-header">
-                    <h3>Lớp ảnh phụ</h3>
-                    <div class="overlay-add-row">
-                        <select id="overlayLayerSelect" title="Chọn ảnh để thêm làm lớp"></select>
-                        <button id="overlayAddLayerBtn" type="button" title="Thêm ảnh đã chọn làm lớp mới">
-                            ➕ Thêm
-                        </button>
-                    </div>
-                </div>
-
-                <div id="overlayLayersList" class="overlay-layers-list">
-                    <p class="overlay-layers-empty">
-                        Chưa có lớp ảnh phụ nào.
-                    </p>
-                </div>
-
-            </aside>
-
-            <!-- Khung xem & Thao tác chính ở giữa -->
+<!-- Khung xem & Thao tác chính ở giữa -->
             <div class="overlay-main-content">
 
                 <!-- Control Bar trên cùng màn hình thao tác -->
@@ -318,12 +297,33 @@
                     <p
                         id="overlayEmptyMsg"
                         class="overlay-empty-msg hidden">
-                        Chưa có ảnh phụ nào. Chọn ảnh ở cột trái rồi bấm "➕ Thêm" để bắt đầu ghép.
+                        Chưa có ảnh phụ nào. Kéo ảnh từ danh sách bên trái thả vào khung (hoặc nhấp đúp vào ảnh) để bắt đầu ghép.
                     </p>
 
                 </div>
 
             </div>
+
+            <!-- Panel quản lý lớp bên phải (danh sách ảnh dùng chung ở cột trái) -->
+            <aside class="overlay-sidebar">
+
+                <div class="overlay-sidebar-header">
+                    <h3>Lớp ảnh phụ</h3>
+                    <div class="overlay-add-row">
+                        <select id="overlayLayerSelect" title="Chọn ảnh để thêm làm lớp"></select>
+                        <button id="overlayAddLayerBtn" type="button" title="Thêm ảnh đã chọn làm lớp mới">
+                            ➕ Thêm
+                        </button>
+                    </div>
+                </div>
+
+                <div id="overlayLayersList" class="overlay-layers-list">
+                    <p class="overlay-layers-empty">
+                        Chưa có lớp ảnh phụ nào.
+                    </p>
+                </div>
+
+            </aside>
 
         </section>
 
