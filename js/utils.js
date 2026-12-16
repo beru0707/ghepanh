@@ -14,6 +14,14 @@ let cellWidth = 200;
 
 let cellHeight = 300;
 
+let gridGap = 0;
+
+let cellRadius = 0;
+
+let gridFitMode = "contain"; // "contain" | "cover"
+
+let gridBgColor = "#ffffff"; // hex color | "transparent"
+
 let previewImages = [];
 
 let selectedIndex = -1;
@@ -61,14 +69,56 @@ const colsInput =
 const autoGridBtn =
     document.getElementById("autoGridBtn");
 
+const outputInfo =
+    document.getElementById("outputInfo");
+
+const clearAllBtn =
+    document.getElementById("clearAllBtn");
+
+const previewEmptyState =
+    document.getElementById("previewEmptyState");
+
+const toastContainer =
+    document.getElementById("toastContainer");
+
 
 /* ===========================================
-   STATUS
+   STATUS & TOAST
 =========================================== */
 
 function setStatus(text){
 
     statusText.textContent = text;
+
+}
+
+function setOutputInfo(text){
+
+    if(outputInfo){
+
+        outputInfo.textContent = text;
+
+    }
+
+}
+
+function showToast(message, type = "info"){
+
+    if(!toastContainer) return;
+
+    const toast = document.createElement("div");
+
+    toast.className = "toast toast-" + type;
+
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(()=>{
+
+        toast.remove();
+
+    }, 2800);
 
 }
 
@@ -81,6 +131,18 @@ function updateImageCount(){
 
     imageCount.textContent =
         `${files.length} ảnh`;
+
+    if(clearAllBtn){
+
+        clearAllBtn.hidden = files.length === 0;
+
+    }
+
+    if(previewEmptyState){
+
+        previewEmptyState.classList.toggle("hidden", files.length > 0);
+
+    }
 
 }
 
@@ -241,41 +303,82 @@ function removeImage(index){
    ZOOM
 =========================================== */
 
+function setGridZoom(percent){
+
+    const clamped = Math.max(20, Math.min(300, Math.round(percent)));
+
+    zoom = clamped / 100;
+
+    zoomRange.value = clamped;
+
+    zoomText.textContent = clamped + "%";
+
+    if(typeof renderPreview === "function"){
+
+        renderPreview();
+
+    }
+
+}
+
 zoomRange.addEventListener(
 
     "input",
 
     ()=>{
 
-        zoom =
-            zoomRange.value / 100;
-
-        zoomText.textContent =
-            zoomRange.value + "%";
-
-        if(
-            typeof renderPreview
-            ===
-            "function"
-        ){
-
-            renderPreview();
-
-        }
-
-        if(
-            typeof applyOverlayZoom
-            ===
-            "function"
-        ){
-
-            applyOverlayZoom();
-
-        }
+        setGridZoom(Number(zoomRange.value));
 
     }
 
 );
+
+const zoomFitBtn = document.getElementById("zoomFitBtn");
+const zoom100Btn = document.getElementById("zoom100Btn");
+
+if(zoom100Btn){
+
+    zoom100Btn.addEventListener("click", ()=>setGridZoom(100));
+
+}
+
+if(zoomFitBtn){
+
+    zoomFitBtn.addEventListener("click", ()=>{
+
+        const wrapper = document.getElementById("previewWrapper");
+
+        if(!wrapper || !mergedCanvas) return;
+
+        const availW = Math.max(100, wrapper.clientWidth - 64);
+
+        const availH = Math.max(100, wrapper.clientHeight - 64);
+
+        const fitRatio = Math.min(availW / mergedCanvas.width, availH / mergedCanvas.height);
+
+        setGridZoom(fitRatio * 100);
+
+    });
+
+}
+
+const gridPreviewWrap = document.getElementById("previewWrapper");
+
+if(gridPreviewWrap){
+
+    gridPreviewWrap.addEventListener("wheel", e=>{
+
+        if(!e.ctrlKey || !mergedCanvas) return;
+
+        e.preventDefault();
+
+        const delta = e.deltaY < 0 ? 10 : -10;
+
+        setGridZoom(Number(zoomRange.value) + delta);
+
+    }, { passive: false });
+
+}
 
 
 /* ===========================================

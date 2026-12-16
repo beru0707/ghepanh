@@ -14,11 +14,33 @@ function renderSidebar() {
 
     sidebar.innerHTML = "";
 
+    if (files.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "sidebar-empty-msg";
+
+        empty.innerHTML = "Chưa có ảnh nào.<br>Kéo thả hoặc bấm <strong>Thêm ảnh</strong>.";
+
+        sidebar.appendChild(empty);
+
+        return;
+
+    }
+
     files.forEach((img, index) => {
 
         const item = document.createElement("div");
         item.className = "thumb-item";
+        if (index === selectedIndex) {
+            item.classList.add("selected");
+        }
         item.draggable = true;
+        item.title = `Ảnh ${index + 1} (${img.naturalWidth || img.width}×${img.naturalHeight || img.height} px)`;
+
+        const badge = document.createElement("span");
+        badge.className = "thumb-index";
+        badge.textContent = index + 1;
 
         // ======================
         // Thumbnail
@@ -216,6 +238,8 @@ function renderSidebar() {
 
         item.appendChild(thumb);
 
+        item.appendChild(badge);
+
         item.appendChild(remove);
 
         sidebar.appendChild(item);
@@ -268,11 +292,19 @@ function clearImages() {
 
     mergedCanvas = null;
 
-    sidebar.innerHTML = "";
+    selectedIndex = -1;
+
+    renderSidebar();
 
     clearPreview();
 
     updateImageCount();
+
+    if (typeof setOutputInfo === "function") {
+
+        setOutputInfo("");
+
+    }
 
     setStatus("Đã xóa toàn bộ ảnh");
 
@@ -327,6 +359,14 @@ document.addEventListener(
     "keydown",
 
     e => {
+
+        const overlayEl = document.getElementById("overlayWorkspace");
+
+        if (overlayEl && !overlayEl.classList.contains("hidden")) {
+
+            return;
+
+        }
 
         if (
             selectedIndex === -1

@@ -28,79 +28,86 @@
         <div class="toolbar-left">
 
             <label class="btn">
-
                 📂 Thêm ảnh
-
                 <input
                     id="imageInput"
                     type="file"
                     accept="image/*"
                     multiple
                     hidden>
-
             </label>
 
-            <button id="cropBtn">
-                ✂ Crop
-            </button>
+            <div class="mode-switch" role="tablist" aria-label="Chế độ ghép ảnh">
+                <button id="gridModeBtn" class="mode-btn active" type="button">
+                    🖼 Ghép lưới
+                </button>
+                <button id="overlayBtn" class="mode-btn" type="button">
+                    🧩 Ghép chồng
+                </button>
+            </div>
 
-            <button id="mergeBtn">
-                🖼 Ghép
-            </button>
+            <div id="gridToolbarControls" class="toolbar-group">
 
-            <button id="overlayBtn">
-                🧩 Ghép chồng
-            </button>
+                <button id="cropBtn" type="button" title="Cắt tất cả ảnh theo khung mặc định">
+                    ✂ Crop
+                </button>
 
-            <button id="downloadBtn">
-                💾 PNG
-            </button>
+                <button id="resetCropBtn" type="button" title="Khôi phục ảnh gốc chưa crop">
+                    ↩ Ảnh gốc
+                </button>
 
-            <label class="btn cols-field">
+                <button id="mergeBtn" type="button">
+                    🖼 Ghép
+                </button>
 
-                Số cột
+                <button id="downloadBtn" type="button" title="Xuất ảnh (Ctrl+S)">
+                    💾 Xuất ảnh
+                </button>
 
-                <input
-                    id="colsInput"
-                    type="number"
-                    min="1"
-                    max="20"
-                    placeholder="Tự động">
+                <label class="btn cols-field">
+                    Số cột
+                    <input
+                        id="colsInput"
+                        type="number"
+                        min="1"
+                        max="20"
+                        placeholder="Tự động">
+                </label>
 
-            </label>
+                <button id="autoGridBtn" type="button">
+                    🔄 Tự động
+                </button>
 
-            <button id="autoGridBtn">
-                🔄 Tự động
-            </button>
+                <button id="gridSettingsBtn" type="button" title="Tùy chỉnh khoảng cách, bo góc, màu nền lưới">
+                    ⚙ Tùy chỉnh
+                </button>
+
+            </div>
 
         </div>
 
         <div class="toolbar-right">
 
-            <label>
+            <div id="gridZoomControls" class="toolbar-group">
 
-                Zoom
+                <label class="zoom-label">
+                    Zoom
+                    <input
+                        id="zoomRange"
+                        type="range"
+                        min="20"
+                        max="300"
+                        value="100">
+                </label>
 
-                <input
-                    id="zoomRange"
-                    type="range"
-                    min="20"
-                    max="300"
-                    value="100">
+                <span id="zoomText">100%</span>
 
-            </label>
+                <button id="zoomFitBtn" class="zoom-quick-btn" type="button" title="Vừa màn hình">Fit</button>
+                <button id="zoom100Btn" class="zoom-quick-btn" type="button" title="Kích thước thật 100%">100%</button>
 
-            <span id="zoomText">
+            </div>
 
-                100%
-
-            </span>
-
-            <span id="imageCount">
-
-                0 ảnh
-
-            </span>
+            <span id="imageCount">0 ảnh</span>
 
         </div>
 
@@ -113,12 +120,32 @@
     <main class="main">
 
         <!-- ===================== -->
-        <!-- Sidebar -->
+        <!-- Sidebar (chế độ Ghép lưới) -->
         <!-- ===================== -->
 
         <aside
-            id="sidebar"
-            class="sidebar">
+            id="sidebarPanel"
+            class="sidebar-panel">
+
+            <div class="sidebar-header">
+                <span class="sidebar-title">Danh sách ảnh</span>
+                <button
+                    id="clearAllBtn"
+                    class="sidebar-clear-btn"
+                    type="button"
+                    title="Xóa toàn bộ ảnh"
+                    hidden>
+                    🗑 Xóa hết
+                </button>
+            </div>
+
+            <div
+                id="sidebar"
+                class="sidebar">
+                <p id="sidebarEmptyMsg" class="sidebar-empty-msg">
+                    Chưa có ảnh nào.<br>Kéo thả hoặc bấm <strong>Thêm ảnh</strong>.
+                </p>
+            </div>
 
         </aside>
 
@@ -130,11 +157,100 @@
             id="previewWrapper"
             class="preview-wrapper">
 
+            <div id="previewEmptyState" class="empty-dropzone">
+                <div class="empty-dropzone-icon">🖼</div>
+                <h2>Chưa có ảnh để ghép</h2>
+                <p>Kéo và thả nhiều ảnh vào đây, hoặc chọn từ máy tính của bạn.</p>
+                <label class="empty-dropzone-cta">
+                    📂 Chọn ảnh từ máy
+                    <input
+                        id="emptyImageInput"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        hidden>
+                </label>
+            </div>
+
             <canvas
                 id="preview">
             </canvas>
 
         </section>
+
+        <!-- ===================== -->
+        <!-- Grid Settings Inspector -->
+        <!-- ===================== -->
+
+        <aside
+            id="gridSettingsPanel"
+            class="grid-settings-panel hidden">
+
+            <div class="settings-header">
+                <h3>Tùy chỉnh lưới</h3>
+                <button id="gridSettingsCloseBtn" type="button" class="settings-close-btn" title="Đóng">✖</button>
+            </div>
+
+            <div class="settings-body">
+
+                <div class="setting-group">
+                    <label class="setting-label">Kích thước ô (px)</label>
+                    <div class="setting-row-2">
+                        <label class="setting-mini">
+                            Rộng
+                            <input id="cellWidthInput" type="number" min="40" max="2000" value="200">
+                        </label>
+                        <label class="setting-mini">
+                            Cao
+                            <input id="cellHeightInput" type="number" min="40" max="2000" value="300">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label-row">
+                        <label class="setting-label" for="gridGapRange">Khoảng cách ô</label>
+                        <span id="gridGapText" class="setting-value">0px</span>
+                    </div>
+                    <input id="gridGapRange" type="range" min="0" max="40" value="0">
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label-row">
+                        <label class="setting-label" for="cellRadiusRange">Bo góc ảnh</label>
+                        <span id="cellRadiusText" class="setting-value">0px</span>
+                    </div>
+                    <input id="cellRadiusRange" type="range" min="0" max="48" value="0">
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Kiểu lấp đầy ô</label>
+                    <div class="setting-segment" id="fitModeGroup">
+                        <button type="button" class="seg-btn active" data-fit="contain">Vừa khung</button>
+                        <button type="button" class="seg-btn" data-fit="cover">Lấp đầy</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Màu nền</label>
+                    <div class="bg-swatches" id="bgSwatches">
+                        <button type="button" class="swatch-btn active" data-bg="#ffffff" title="Trắng" style="background:#ffffff;"></button>
+                        <button type="button" class="swatch-btn" data-bg="#0e0d12" title="Tối" style="background:#0e0d12;"></button>
+                        <button type="button" class="swatch-btn swatch-transparent" data-bg="transparent" title="Trong suốt"></button>
+                        <label class="swatch-picker" title="Chọn màu tùy ý">
+                            🎨
+                            <input id="gridBgColorInput" type="color" value="#ffffff" hidden>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="resetGridSettingsBtn" type="button" class="settings-reset-btn">
+                    ↺ Khôi phục mặc định
+                </button>
+
+            </div>
+
+        </aside>
 
         <!-- ===================== -->
         <!-- Overlay workspace (chế độ Ghép chồng) -->
@@ -143,6 +259,27 @@
         <section
             id="overlayWorkspace"
             class="overlay-workspace hidden">
+
+            <!-- Sidebar quản lý lớp bên trái -->
+            <aside class="overlay-sidebar">
+
+                <div class="overlay-sidebar-header">
+                    <h3>Lớp ảnh phụ</h3>
+                    <div class="overlay-add-row">
+                        <select id="overlayLayerSelect" title="Chọn ảnh để thêm làm lớp"></select>
+                        <button id="overlayAddLayerBtn" type="button" title="Thêm ảnh đã chọn làm lớp mới">
+                            ➕ Thêm
+                        </button>
+                    </div>
+                </div>
+
+                <div id="overlayLayersList" class="overlay-layers-list">
+                    <p class="overlay-layers-empty">
+                        Chưa có lớp ảnh phụ nào.
+                    </p>
+                </div>
+
+            </aside>
 
             <!-- Khung xem & Thao tác chính ở giữa -->
             <div class="overlay-main-content">
@@ -155,7 +292,7 @@
                         <select id="overlayBgSelect"></select>
                     </label>
 
-                    <label> 
+                    <label>
                         Zoom
                         <input
                             id="overlayZoomRange"
@@ -163,19 +300,19 @@
                             min="20"
                             max="300"
                             value="50">
-
                     </label>
-                    <span id="overlayZoomText">
-                        50%
-                    </span>
+                    <span id="overlayZoomText">50%</span>
+
+                    <button id="overlayZoomFitBtn" class="zoom-quick-btn" type="button" title="Vừa màn hình">Fit</button>
+                    <button id="overlayZoom100Btn" class="zoom-quick-btn" type="button" title="Kích thước thật 100%">100%</button>
 
                     <span class="overlay-toolbar-spacer"></span>
 
-                    <button id="overlayExportBtn">
+                    <button id="overlayExportBtn" type="button">
                         💾 Xuất PNG
                     </button>
 
-                    <button id="overlayCloseBtn">
+                    <button id="overlayCloseBtn" type="button">
                         ✖ Đóng
                     </button>
 
@@ -191,7 +328,7 @@
                     <p
                         id="overlayEmptyMsg"
                         class="overlay-empty-msg hidden">
-                        Chưa có ảnh phụ nào. Chọn ảnh phụ rồi bấm "➕ Thêm ảnh phụ" để bắt đầu ghép.
+                        Chưa có ảnh phụ nào. Chọn ảnh ở cột trái rồi bấm "➕ Thêm" để bắt đầu ghép.
                     </p>
 
                 </div>
@@ -208,13 +345,144 @@
 
     <footer class="statusbar">
 
-        <span id="statusText">
+        <span id="statusText">Sẵn sàng</span>
 
-            Sẵn sàng
+        <span id="outputInfo" class="status-meta"></span>
 
+        <span class="status-shortcuts">
+            Ctrl+S: Lưu PNG &nbsp;•&nbsp; Del: Xóa &nbsp;•&nbsp; Ctrl+↑/↓: Đổi thứ tự
         </span>
 
     </footer>
+
+    <!-- ========================= -->
+    <!-- Crop Modal -->
+    <!-- ========================= -->
+
+    <div id="cropModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+
+        <div class="crop-modal">
+
+            <div class="crop-modal-header">
+                <h3 id="cropModalTitle">✂ Cắt ảnh trực quan</h3>
+                <button id="cropModalCloseBtn" type="button" class="settings-close-btn" title="Đóng">✖</button>
+            </div>
+
+            <div class="crop-modal-body">
+
+                <div class="crop-stage-wrap">
+                    <div id="cropStage" class="crop-stage">
+                        <img id="cropPreviewImg" alt="Ảnh xem trước để cắt">
+                        <div id="cropBox" class="crop-box">
+                            <span class="crop-handle nw" data-handle="nw"></span>
+                            <span class="crop-handle ne" data-handle="ne"></span>
+                            <span class="crop-handle sw" data-handle="sw"></span>
+                            <span class="crop-handle se" data-handle="se"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-controls">
+
+                    <div class="setting-group">
+                        <label class="setting-label">Tỉ lệ khung</label>
+                        <div class="crop-presets" id="cropPresets">
+                            <button type="button" class="seg-btn active" data-ratio="free">Tự do</button>
+                            <button type="button" class="seg-btn" data-ratio="1:1">1:1</button>
+                            <button type="button" class="seg-btn" data-ratio="2:3">2:3</button>
+                            <button type="button" class="seg-btn" data-ratio="3:4">3:4</button>
+                            <button type="button" class="seg-btn" data-ratio="16:9">16:9</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="setting-label">Tọa độ & Kích thước (px)</label>
+                        <div class="crop-coords-grid">
+                            <label class="setting-mini">
+                                X
+                                <input id="cropXInput" type="number" min="0">
+                            </label>
+                            <label class="setting-mini">
+                                Y
+                                <input id="cropYInput" type="number" min="0">
+                            </label>
+                            <label class="setting-mini">
+                                Rộng
+                                <input id="cropWInput" type="number" min="10">
+                            </label>
+                            <label class="setting-mini">
+                                Cao
+                                <input id="cropHInput" type="number" min="10">
+                            </label>
+                        </div>
+                    </div>
+
+                    <p id="cropImageInfo" class="crop-image-info"></p>
+
+                </div>
+
+            </div>
+
+            <div class="crop-modal-footer">
+                <button id="cropCancelBtn" type="button" class="modal-btn-secondary">Hủy</button>
+                <button id="cropApplyAllBtn" type="button" class="modal-btn-primary">✂ Áp dụng tất cả</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Export Modal -->
+    <!-- ========================= -->
+
+    <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+
+        <div class="export-modal">
+
+            <div class="crop-modal-header">
+                <h3 id="exportModalTitle">💾 Xuất ảnh</h3>
+                <button id="exportModalCloseBtn" type="button" class="settings-close-btn" title="Đóng">✖</button>
+            </div>
+
+            <div class="export-modal-body">
+
+                <div class="setting-group">
+                    <label class="setting-label" for="exportFilenameInput">Tên file</label>
+                    <input id="exportFilenameInput" class="modal-text-input" type="text" placeholder="merged-image">
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Định dạng</label>
+                    <div class="export-formats" id="exportFormatGroup">
+                        <button type="button" class="seg-btn active" data-format="image/png">PNG</button>
+                        <button type="button" class="seg-btn" data-format="image/jpeg">JPEG</button>
+                        <button type="button" class="seg-btn" data-format="image/webp">WebP</button>
+                    </div>
+                </div>
+
+                <div class="setting-group hidden" id="exportQualityGroup">
+                    <div class="setting-label-row">
+                        <label class="setting-label" for="exportQualityRange">Chất lượng</label>
+                        <span id="exportQualityText" class="setting-value">92%</span>
+                    </div>
+                    <input id="exportQualityRange" type="range" min="10" max="100" value="92">
+                </div>
+
+                <p id="exportDimensionsInfo" class="crop-image-info"></p>
+
+            </div>
+
+            <div class="crop-modal-footer">
+                <button id="exportCancelBtn" type="button" class="modal-btn-secondary">Hủy</button>
+                <button id="exportConfirmBtn" type="button" class="modal-btn-primary">💾 Tải xuống</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <!-- ========================= -->
     <!-- Scripts -->

@@ -23,78 +23,62 @@ window.addEventListener(
    LOAD IMAGE
 =========================================== */
 
+async function handleImageUpload(fileList){
+
+    const list = [...fileList];
+
+    if(list.length === 0) return;
+
+    if(typeof addImages === "function"){
+
+        await addImages(list);
+
+    }
+
+    if(typeof buildOverlaySelector === "function"){
+
+        buildOverlaySelector();
+
+    }
+
+    setStatus("Đã thêm " + list.length + " ảnh");
+
+}
+
 imageInput.addEventListener(
 
     "change",
 
     async e=>{
 
-        const list =
-            [...e.target.files];
+        await handleImageUpload(e.target.files);
 
-        for(
-
-            const file
-
-            of
-
-            list
-
-        ){
-
-            const img =
-                new Image();
-
-            img.src =
-                URL.createObjectURL(
-                    file
-                );
-
-            await img.decode();
-
-            files.push(img);
-
-        }
-
-        updateImageCount();
-
-        if(
-            typeof renderSidebar
-            ===
-            "function"
-        ){
-
-            renderSidebar();
-
-        }
-
-        if(
-            typeof mergeImages
-            ===
-            "function"
-        ){
-
-            mergeImages();
-
-        }
-
-        setStatus(
-
-            "Đã thêm "
-
-            +
-
-            list.length
-
-            +
-
-            " ảnh"
-
-        );
+        e.target.value = "";
 
     }
 
 );
+
+const emptyImageInput =
+    document.getElementById("emptyImageInput");
+
+if(emptyImageInput){
+
+    emptyImageInput.addEventListener(
+
+        "change",
+
+        async e=>{
+
+            await handleImageUpload(e.target.files);
+
+            e.target.value = "";
+
+        }
+
+    );
+
+}
 
 
 /* ===========================================
@@ -131,15 +115,11 @@ cropBtn.addEventListener(
 
     ()=>{
 
-        if(
+        if(typeof openCropModal === "function"){
 
-            typeof cropAll
+            openCropModal();
 
-            ===
-
-            "function"
-
-        ){
+        } else if(typeof cropAll === "function"){
 
             cropAll();
 
@@ -148,6 +128,55 @@ cropBtn.addEventListener(
     }
 
 );
+
+const resetCropBtn =
+    document.getElementById("resetCropBtn");
+
+if(resetCropBtn){
+
+    resetCropBtn.addEventListener(
+
+        "click",
+
+        ()=>{
+
+            if(typeof resetCrop === "function"){
+
+                resetCrop();
+
+            }
+
+        }
+
+    );
+
+}
+
+if(clearAllBtn){
+
+    clearAllBtn.addEventListener(
+
+        "click",
+
+        ()=>{
+
+            if(files.length === 0) return;
+
+            if(confirm(`Xóa toàn bộ ${files.length} ảnh?`)){
+
+                if(typeof clearImages === "function"){
+
+                    clearImages();
+
+                }
+
+            }
+
+        }
+
+    );
+
+}
 
 downloadBtn.addEventListener(
 
@@ -254,6 +283,150 @@ autoGridBtn.addEventListener(
 
 
 /* ===========================================
+   GRID SETTINGS INSPECTOR
+=========================================== */
+
+const gridSettingsBtn = document.getElementById("gridSettingsBtn");
+const gridSettingsPanel = document.getElementById("gridSettingsPanel");
+const gridSettingsCloseBtn = document.getElementById("gridSettingsCloseBtn");
+const cellWidthInput = document.getElementById("cellWidthInput");
+const cellHeightInput = document.getElementById("cellHeightInput");
+const gridGapRange = document.getElementById("gridGapRange");
+const gridGapText = document.getElementById("gridGapText");
+const cellRadiusRange = document.getElementById("cellRadiusRange");
+const cellRadiusText = document.getElementById("cellRadiusText");
+const fitModeGroup = document.getElementById("fitModeGroup");
+const bgSwatches = document.getElementById("bgSwatches");
+const gridBgColorInput = document.getElementById("gridBgColorInput");
+const resetGridSettingsBtn = document.getElementById("resetGridSettingsBtn");
+
+function toggleGridSettings(forceOpen){
+    if(!gridSettingsPanel) return;
+    const willOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : gridSettingsPanel.classList.contains("hidden");
+    gridSettingsPanel.classList.toggle("hidden", !willOpen);
+    if(gridSettingsBtn) gridSettingsBtn.classList.toggle("active", willOpen);
+}
+
+if(gridSettingsBtn){
+    gridSettingsBtn.addEventListener("click", ()=>toggleGridSettings());
+}
+if(gridSettingsCloseBtn){
+    gridSettingsCloseBtn.addEventListener("click", ()=>toggleGridSettings(false));
+}
+
+function applyGridSettingsAndMerge(){
+    if(typeof mergeImages === "function"){
+        mergeImages();
+    }
+}
+
+if(cellWidthInput){
+    cellWidthInput.addEventListener("change", ()=>{
+        cellWidth = Math.max(40, Math.min(2000, Number(cellWidthInput.value) || 200));
+        cellWidthInput.value = cellWidth;
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(cellHeightInput){
+    cellHeightInput.addEventListener("change", ()=>{
+        cellHeight = Math.max(40, Math.min(2000, Number(cellHeightInput.value) || 300));
+        cellHeightInput.value = cellHeight;
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(gridGapRange){
+    gridGapRange.addEventListener("input", ()=>{
+        gridGap = Number(gridGapRange.value) || 0;
+        if(gridGapText) gridGapText.textContent = gridGap + "px";
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(cellRadiusRange){
+    cellRadiusRange.addEventListener("input", ()=>{
+        cellRadius = Number(cellRadiusRange.value) || 0;
+        if(cellRadiusText) cellRadiusText.textContent = cellRadius + "px";
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(fitModeGroup){
+    fitModeGroup.addEventListener("click", e=>{
+        const btn = e.target.closest("[data-fit]");
+        if(!btn) return;
+        fitModeGroup.querySelectorAll(".seg-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        gridFitMode = btn.dataset.fit;
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(bgSwatches){
+    bgSwatches.addEventListener("click", e=>{
+        const btn = e.target.closest("[data-bg]");
+        if(!btn) return;
+        bgSwatches.querySelectorAll(".swatch-btn, .swatch-picker").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        gridBgColor = btn.dataset.bg;
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(gridBgColorInput){
+    gridBgColorInput.addEventListener("input", ()=>{
+        gridBgColor = gridBgColorInput.value;
+        if(bgSwatches){
+            bgSwatches.querySelectorAll(".swatch-btn, .swatch-picker").forEach(b=>b.classList.remove("active"));
+            const pickerLabel = gridBgColorInput.closest(".swatch-picker");
+            if(pickerLabel){
+                pickerLabel.classList.add("active");
+                pickerLabel.style.background = gridBgColor;
+            }
+        }
+        applyGridSettingsAndMerge();
+    });
+}
+
+if(resetGridSettingsBtn){
+    resetGridSettingsBtn.addEventListener("click", ()=>{
+        cellWidth = 200;
+        cellHeight = 300;
+        gridGap = 0;
+        cellRadius = 0;
+        gridFitMode = "contain";
+        gridBgColor = "#ffffff";
+
+        if(cellWidthInput) cellWidthInput.value = 200;
+        if(cellHeightInput) cellHeightInput.value = 300;
+        if(gridGapRange) gridGapRange.value = 0;
+        if(gridGapText) gridGapText.textContent = "0px";
+        if(cellRadiusRange) cellRadiusRange.value = 0;
+        if(cellRadiusText) cellRadiusText.textContent = "0px";
+
+        if(fitModeGroup){
+            fitModeGroup.querySelectorAll(".seg-btn").forEach(b=>{
+                b.classList.toggle("active", b.dataset.fit === "contain");
+            });
+        }
+        if(bgSwatches){
+            bgSwatches.querySelectorAll(".swatch-btn, .swatch-picker").forEach(b=>{
+                b.classList.toggle("active", b.dataset.bg === "#ffffff");
+            });
+        }
+
+        applyGridSettingsAndMerge();
+        if(typeof showToast === "function"){
+            showToast("Đã khôi phục cài đặt lưới mặc định", "info");
+        }
+    });
+}
+
+
+/* ===========================================
    SHORTCUT
 =========================================== */
 
@@ -269,11 +442,23 @@ document.addEventListener(
 
             &&
 
-            e.key==="s"
+            e.key.toLowerCase()==="s"
 
         ){
 
             e.preventDefault();
+
+            const overlayEl = document.getElementById("overlayWorkspace");
+
+            if(overlayEl && !overlayEl.classList.contains("hidden")){
+
+                const btn = document.getElementById("overlayExportBtn");
+
+                if(btn) btn.click();
+
+                return;
+
+            }
 
             if(
 
