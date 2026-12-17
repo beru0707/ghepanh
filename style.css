@@ -2772,6 +2772,7 @@ button:active{
 
 .skin-modal{
     width:min(780px,100%);
+    height:min(740px,92vh);   /* cố định: không co giãn theo kết quả tìm kiếm */
 }
 
 .skin-modal-body{
@@ -2912,17 +2913,29 @@ button:active{
     margin-bottom:8px;
 }
 
+.skin-selected-section{
+    flex:0 0 auto;
+}
+
 .skin-tray{
     display:flex;
     gap:10px;
+    height:140px;            /* chiều cao cố định để khung không nhảy khi chọn/bỏ chọn */
     overflow-x:auto;
+    overflow-y:hidden;
     padding-bottom:6px;
 }
 
-.skin-tray.hidden{display:none}
+.skin-tray:empty::before{
+    content:"Chưa chọn skin nào";
+    margin:auto;
+    font-size:13px;
+    color:var(--ink-faint);
+}
 
 .skin-tray .skin-card{
-    flex:0 0 86px;
+    flex:0 0 80px;
+    align-self:flex-start;
     cursor:default;
 }
 

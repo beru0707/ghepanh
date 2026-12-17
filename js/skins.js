@@ -245,8 +245,6 @@ function renderSkinTray(){
 
     skinSelectedTitle.textContent = "Skin bạn đã chọn (" + skinSelected.length + ")";
 
-    skinSelectedTray.classList.toggle("hidden", skinSelected.length === 0);
-
     skinSelected.forEach(skin => skinSelectedTray.appendChild(createSkinCard(skin, true)));
 
     skinAddBtn.disabled = skinSelected.length === 0 || skinAdding;
