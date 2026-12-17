@@ -1,22 +1,41 @@
-[
-    {
-        "hero": "Hayate",
-        "name": "Bóng người dưới trăng",
-        "image": "skins/hayate-bong-nguoi-duoi-trang.jpg"
-    },
-    {
-        "hero": "Hayate",
-        "name": "Bạch lang",
-        "image": "skins/hayate-bach-lang.jpg"
-    },
-    {
-        "hero": "Hayate",
-        "name": "Bạch vô thường",
-        "image": "skins/hayate-bach-vo-thuong.jpg"
-    },
-    {
-        "hero": "Hayate",
-        "name": "Bạch ảnh",
-        "image": "skins/hayate-bach-anh.jpg"
-    }
-]
+{
+    "baseUrl": "https://res.cloudinary.com/zv0jlmxj/image/upload",
+    "skins": [
+        {
+            "hero": "Ngộ Không",
+            "name": "Đại náo văn phòng",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/dai-nao-van-phong",
+            "image": "f_auto,q_auto/skins/ngo-khong/dai-nao-van-phong"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Đặc vụ băng hầu",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau",
+            "image": "f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Nhóc tì bá đạo",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-dao",
+            "image": "f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-dao"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Siêu việt",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/sieu-viet",
+            "image": "f_auto,q_auto/skins/ngo-khong/sieu-viet"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Tân niên Võ thần",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than",
+            "image": "f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Tề thiên ma hầu",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau",
+            "image": "f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau"
+        }
+    ]
+}
