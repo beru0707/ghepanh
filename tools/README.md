@@ -1,4 +1,21 @@
-# Kho skin trên Cloudflare R2
+# Kho skin trên Cloudinary (không cần thẻ)
+
+1. Cloudinary Console → **Settings** (bánh răng) → **API Keys** → copy **API environment variable**
+   (dạng `cloudinary://<key>:<secret>@<cloud_name>`). Giữ bí mật, không commit, không gửi vào chat.
+2. Bỏ ảnh gốc vào `skins-src/<Tên tướng>/<Tên skin>.jpg|png|webp`.
+3. Chạy trong thư mục `tools` (PowerShell):
+
+       npm install
+       $env:CLOUDINARY_URL="cloudinary://<key>:<secret>@<cloud_name>"
+       npm run cloudinary
+
+   Ảnh được thu nhỏ còn 800px (WebP), upload vào thư mục `skins/` trên Cloudinary, thumbnail
+   tạo bằng URL (`w_240`). Script ghi `skins.json`; commit và push file đó là xong.
+   Chạy lại nhiều lần an toàn (ảnh đã có sẽ bỏ qua). Thêm `-- --dry` để chỉ sinh `skins.json`.
+
+---
+
+# (Tùy chọn) Kho skin trên Cloudflare R2
 
 Ảnh skin để trên R2, repo chỉ giữ `skins.json` (danh sách nhẹ).
 
