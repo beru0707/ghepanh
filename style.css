@@ -2772,7 +2772,7 @@ button:active{
 
 .skin-modal{
     width:min(780px,100%);
-    height:min(740px,92vh);   /* cố định: không co giãn theo kết quả tìm kiếm */
+    height:min(820px,94vh);   /* cố định: không co giãn theo kết quả tìm kiếm */
 }
 
 .skin-modal-body{
@@ -2920,7 +2920,7 @@ button:active{
 .skin-tray{
     display:flex;
     gap:10px;
-    height:140px;            /* chiều cao cố định để khung không nhảy khi chọn/bỏ chọn */
+    height:100px;            /* chiều cao cố định để khung không nhảy khi chọn/bỏ chọn */
     overflow-x:auto;
     overflow-y:hidden;
     padding-bottom:6px;
@@ -2934,7 +2934,7 @@ button:active{
 }
 
 .skin-tray .skin-card{
-    flex:0 0 80px;
+    flex:0 0 56px;
     align-self:flex-start;
     cursor:default;
 }
@@ -2971,3 +2971,16 @@ button:active{
     cursor:not-allowed;
 }
 
+
+.skin-tray .skin-card{
+    border-width:1.5px;
+    border-radius:6px;
+}
+
+.skin-tray .skin-card-remove{
+    top:2px;
+    right:2px;
+    width:16px;
+    height:16px;
+    font-size:8px;
+}
