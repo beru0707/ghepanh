@@ -558,37 +558,49 @@
 
             <div class="skin-modal-body">
 
-                <div class="skin-search-row">
-                    <input
-                        id="skinSearchInput"
-                        class="modal-text-input"
-                        type="search"
-                        placeholder="Tìm theo tên tướng hoặc skin (VD: Hayate Bạch lang)"
-                        autocomplete="off">
+                <!-- Bên trái: tìm kiếm + kết quả -->
+                <div class="skin-pane skin-pane-left">
 
-                    <select id="skinSortSelect" class="skin-sort-select" title="Sắp xếp kết quả">
-                        <option value="default">Mặc định</option>
-                        <option value="name-asc">Tên skin A → Z</option>
-                        <option value="name-desc">Tên skin Z → A</option>
-                        <option value="hero-asc">Tên tướng A → Z</option>
-                    </select>
-                </div>
+                    <div class="skin-search-row">
+                        <input
+                            id="skinSearchInput"
+                            class="modal-text-input"
+                            type="search"
+                            placeholder="Tìm theo tên tướng hoặc skin (VD: Hayate Bạch lang)"
+                            autocomplete="off">
 
-                <div class="skin-results-wrap">
-
-                    <div id="skinEmptyState" class="skin-empty">
-                        <div class="skin-empty-icon">🔍</div>
-                        <h4>Tìm kiếm trang phục</h4>
-                        <p id="skinEmptyText">Nhập tên tướng hoặc skin để tìm ảnh trang phục</p>
+                        <select id="skinSortSelect" class="skin-sort-select" title="Sắp xếp kết quả">
+                            <option value="default">Mặc định</option>
+                            <option value="name-asc">Tên skin A → Z</option>
+                            <option value="name-desc">Tên skin Z → A</option>
+                            <option value="hero-asc">Tên tướng A → Z</option>
+                        </select>
                     </div>
 
-                    <div id="skinResults" class="skin-grid hidden"></div>
+                    <div class="skin-results-wrap">
+
+                        <div id="skinEmptyState" class="skin-empty">
+                            <div class="skin-empty-icon">🔍</div>
+                            <h4>Tìm kiếm trang phục</h4>
+                            <p id="skinEmptyText">Nhập tên tướng hoặc skin để tìm ảnh trang phục</p>
+                        </div>
+
+                        <div id="skinResults" class="skin-grid hidden"></div>
+
+                    </div>
 
                 </div>
 
-                <div class="skin-selected-section">
-                    <div id="skinSelectedTitle" class="skin-selected-title">Skin bạn đã chọn (0)</div>
+                <!-- Bên phải: skin đã chọn dạng lưới -->
+                <div class="skin-pane skin-pane-right">
+
+                    <div class="skin-selected-header">
+                        <div id="skinSelectedTitle" class="skin-selected-title">Skin bạn đã chọn (0)</div>
+                        <button id="skinClearBtn" type="button" class="skin-clear-btn" disabled>Bỏ chọn tất cả</button>
+                    </div>
+
                     <div id="skinSelectedTray" class="skin-tray"></div>
+
                 </div>
 
             </div>

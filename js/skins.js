@@ -15,6 +15,7 @@ const skinSelectedTitle = document.getElementById("skinSelectedTitle");
 const skinCancelBtn = document.getElementById("skinCancelBtn");
 const skinAddBtn = document.getElementById("skinAddBtn");
 const skinSortSelect = document.getElementById("skinSortSelect");
+const skinClearBtn = document.getElementById("skinClearBtn");
 
 let skinCatalog = null;          // null = chưa tải
 let skinLoadError = false;
@@ -287,6 +288,8 @@ function renderSkinTray(){
 
     skinAddBtn.disabled = skinSelected.length === 0 || skinAdding;
 
+    skinClearBtn.disabled = skinSelected.length === 0 || skinAdding;
+
     skinAddBtn.textContent = skinSelected.length > 0
         ? "➕ Thêm " + skinSelected.length + " skin vào danh sách"
         : "➕ Thêm vào danh sách";
@@ -420,6 +423,16 @@ if(skinPickerBtn){
     skinSearchInput.addEventListener("input", renderSkinResults);
 
     skinSortSelect.addEventListener("change", renderSkinResults);
+
+    skinClearBtn.addEventListener("click", () => {
+
+        skinSelected = [];
+
+        renderSkinResults();
+
+        renderSkinTray();
+
+    });
 
     skinModal.addEventListener("mousedown", e => {
 
