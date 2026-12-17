@@ -2886,6 +2886,7 @@ button:active{
 }
 
 .skin-card-label{
+    display:none;   /* ảnh skin đã có sẵn tên trên hình; chỉ hiện khi ảnh lỗi */
     position:absolute;
     left:0;
     right:0;
@@ -2984,4 +2985,8 @@ button:active{
 .modal-btn-primary:disabled{
     opacity:.45;
     cursor:not-allowed;
+}
+
+.skin-card.skin-broken .skin-card-label{
+    display:flex;
 }

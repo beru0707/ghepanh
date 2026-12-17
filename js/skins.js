@@ -149,6 +149,8 @@ function createSkinCard(skin, inTray){
 
     card.className = "skin-card";
 
+    card.title = skin.hero + " - " + skin.name;
+
     const img = document.createElement("img");
 
     img.src = skin.thumb;
