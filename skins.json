@@ -3,153 +3,195 @@
     "skins": [
         {
             "hero": "Capheny",
-            "name": "ECHO",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/echo",
-            "image": "f_auto,q_auto/skins/capheny/echo"
+            "name": "01_ECHO",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/01-echo",
+            "image": "f_auto,q_auto/skins/capheny/01-echo"
         },
         {
             "hero": "Capheny",
-            "name": "Kimono",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/kimono",
-            "image": "f_auto,q_auto/skins/capheny/kimono"
+            "name": "02_Kimono",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/02-kimono",
+            "image": "f_auto,q_auto/skins/capheny/02-kimono"
         },
         {
             "hero": "Capheny",
-            "name": "Siêu cấp tin tặc",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/sieu-cap-tin-tac",
-            "image": "f_auto,q_auto/skins/capheny/sieu-cap-tin-tac"
+            "name": "03_Tử đinh hương",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/03-tu-dinh-huong",
+            "image": "f_auto,q_auto/skins/capheny/03-tu-dinh-huong"
         },
         {
             "hero": "Capheny",
-            "name": "Thần tượng âm nhạc",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/than-tuong-am-nhac",
-            "image": "f_auto,q_auto/skins/capheny/than-tuong-am-nhac"
+            "name": "04_Toán Hóa Sinh",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/04-toan-hoa-sinh",
+            "image": "f_auto,q_auto/skins/capheny/04-toan-hoa-sinh"
         },
         {
             "hero": "Capheny",
-            "name": "Toán Hóa Sinh",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/toan-hoa-sinh",
-            "image": "f_auto,q_auto/skins/capheny/toan-hoa-sinh"
+            "name": "05_Siêu cấp tin tặc",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/05-sieu-cap-tin-tac",
+            "image": "f_auto,q_auto/skins/capheny/05-sieu-cap-tin-tac"
         },
         {
             "hero": "Capheny",
-            "name": "Tử đinh hương",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/tu-dinh-huong",
-            "image": "f_auto,q_auto/skins/capheny/tu-dinh-huong"
+            "name": "06_Thần tượng âm nhạc",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/capheny/06-than-tuong-am-nhac",
+            "image": "f_auto,q_auto/skins/capheny/06-than-tuong-am-nhac"
+        },
+        {
+            "hero": "Errol",
+            "name": "01_Stream đến bao giờ",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/errol/01-stream-den-bao-gio",
+            "image": "f_auto,q_auto/skins/errol/01-stream-den-bao-gio"
+        },
+        {
+            "hero": "Errol",
+            "name": "02_Dị nhân tinh hệ",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/errol/02-di-nhan-tinh-he",
+            "image": "f_auto,q_auto/skins/errol/02-di-nhan-tinh-he"
+        },
+        {
+            "hero": "Errol",
+            "name": "03_Diệt nguyệt tiên phong",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/errol/03-diet-nguyet-tien-phong",
+            "image": "f_auto,q_auto/skins/errol/03-diet-nguyet-tien-phong"
         },
         {
             "hero": "Nakroth",
-            "name": "Chiến binh hỏa ngục",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/chien-binh-hoa-nguc",
-            "image": "f_auto,q_auto/skins/nakroth/chien-binh-hoa-nguc"
+            "name": "01_Siêu việt",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/01-sieu-viet",
+            "image": "f_auto,q_auto/skins/nakroth/01-sieu-viet"
         },
         {
             "hero": "Nakroth",
-            "name": "Producer Tia chớp",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/producer-tia-chop",
-            "image": "f_auto,q_auto/skins/nakroth/producer-tia-chop"
+            "name": "02_Quán quân",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/02-quan-quan",
+            "image": "f_auto,q_auto/skins/nakroth/02-quan-quan"
         },
         {
             "hero": "Nakroth",
-            "name": "Quán quân",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/quan-quan",
-            "image": "f_auto,q_auto/skins/nakroth/quan-quan"
+            "name": "03_Producer Tia chớp",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/03-producer-tia-chop",
+            "image": "f_auto,q_auto/skins/nakroth/03-producer-tia-chop"
         },
         {
             "hero": "Nakroth",
-            "name": "Siêu việt",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/sieu-viet",
-            "image": "f_auto,q_auto/skins/nakroth/sieu-viet"
+            "name": "04_Chiến binh hỏa ngục",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/nakroth/04-chien-binh-hoa-nguc",
+            "image": "f_auto,q_auto/skins/nakroth/04-chien-binh-hoa-nguc"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Đại náo văn phòng",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/dai-nao-van-phong",
-            "image": "f_auto,q_auto/skins/ngo-khong/dai-nao-van-phong"
+            "name": "01_Nhóc tì bá đạo",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/01-nhoc-ti-ba-dao",
+            "image": "f_auto,q_auto/skins/ngo-khong/01-nhoc-ti-ba-dao"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Đặc vụ băng hầu",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau",
-            "image": "f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau"
+            "name": "02_Tân niên Võ thần",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/02-tan-nien-vo-than",
+            "image": "f_auto,q_auto/skins/ngo-khong/02-tan-nien-vo-than"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Nhóc tì bá đạo",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-dao",
-            "image": "f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-dao"
+            "name": "03_Siêu việt",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/03-sieu-viet",
+            "image": "f_auto,q_auto/skins/ngo-khong/03-sieu-viet"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Siêu việt",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/sieu-viet",
-            "image": "f_auto,q_auto/skins/ngo-khong/sieu-viet"
+            "name": "04_Đặc vụ băng hầu",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/04-dac-vu-bang-hau",
+            "image": "f_auto,q_auto/skins/ngo-khong/04-dac-vu-bang-hau"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Tân niên Võ thần",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than",
-            "image": "f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than"
+            "name": "05_Tề thiên ma hầu",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/05-te-thien-ma-hau",
+            "image": "f_auto,q_auto/skins/ngo-khong/05-te-thien-ma-hau"
         },
         {
             "hero": "Ngộ Không",
-            "name": "Tề thiên ma hầu",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau",
-            "image": "f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau"
+            "name": "06_Đại náo văn phòng",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/06-dai-nao-van-phong",
+            "image": "f_auto,q_auto/skins/ngo-khong/06-dai-nao-van-phong"
         },
         {
             "hero": "Paine",
-            "name": "Công tước máu",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/paine/cong-tuoc-mau",
-            "image": "f_auto,q_auto/skins/paine/cong-tuoc-mau"
+            "name": "01_Tử xà bá tước",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/paine/01-tu-xa-ba-tuoc",
+            "image": "f_auto,q_auto/skins/paine/01-tu-xa-ba-tuoc"
         },
         {
             "hero": "Paine",
-            "name": "Tử xà bá tước",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/paine/tu-xa-ba-tuoc",
-            "image": "f_auto,q_auto/skins/paine/tu-xa-ba-tuoc"
+            "name": "02_Công tước máu",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/paine/02-cong-tuoc-mau",
+            "image": "f_auto,q_auto/skins/paine/02-cong-tuoc-mau"
         },
         {
             "hero": "Quillen",
-            "name": "Tà linh ma đao",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/quillen/ta-linh-ma-dao",
-            "image": "f_auto,q_auto/skins/quillen/ta-linh-ma-dao"
+            "name": "01_Tà linh ma đao",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/quillen/01-ta-linh-ma-dao",
+            "image": "f_auto,q_auto/skins/quillen/01-ta-linh-ma-dao"
         },
         {
             "hero": "Quillen",
-            "name": "Thẩm phán Trăng khuyết",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/quillen/tham-phan-trang-khuyet",
-            "image": "f_auto,q_auto/skins/quillen/tham-phan-trang-khuyet"
+            "name": "02_Thẩm phán Trăng khuyết",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/quillen/02-tham-phan-trang-khuyet",
+            "image": "f_auto,q_auto/skins/quillen/02-tham-phan-trang-khuyet"
         },
         {
             "hero": "Raz",
-            "name": "Saitama",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/raz/saitama",
-            "image": "f_auto,q_auto/skins/raz/saitama"
+            "name": "01_Siêu cấp tin tặc",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/raz/01-sieu-cap-tin-tac",
+            "image": "f_auto,q_auto/skins/raz/01-sieu-cap-tin-tac"
         },
         {
             "hero": "Raz",
-            "name": "Siêu cấp tin tặc",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/raz/sieu-cap-tin-tac",
-            "image": "f_auto,q_auto/skins/raz/sieu-cap-tin-tac"
+            "name": "02_Saitama",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/raz/02-saitama",
+            "image": "f_auto,q_auto/skins/raz/02-saitama"
+        },
+        {
+            "hero": "Valhein",
+            "name": "01_Xạ thần Kagutsuchi",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/01-xa-than-kagutsuchi",
+            "image": "f_auto,q_auto/skins/valhein/01-xa-than-kagutsuchi"
+        },
+        {
+            "hero": "Valhein",
+            "name": "02_Chiến thần ẩm thực",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/02-chien-than-am-thuc",
+            "image": "f_auto,q_auto/skins/valhein/02-chien-than-am-thuc"
+        },
+        {
+            "hero": "Valhein",
+            "name": "03_Thần tài",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/03-than-tai",
+            "image": "f_auto,q_auto/skins/valhein/03-than-tai"
+        },
+        {
+            "hero": "Valhein",
+            "name": "04_Đại công tước",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/04-dai-cong-tuoc",
+            "image": "f_auto,q_auto/skins/valhein/04-dai-cong-tuoc"
         },
         {
             "hero": "Zuka",
-            "name": "Gấu nhồi bông",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/gau-nhoi-bong",
-            "image": "f_auto,q_auto/skins/zuka/gau-nhoi-bong"
+            "name": "01_Gấu nhồi bông",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/01-gau-nhoi-bong",
+            "image": "f_auto,q_auto/skins/zuka/01-gau-nhoi-bong"
         },
         {
             "hero": "Zuka",
-            "name": "Rapper Big Panda",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/rapper-big-panda",
-            "image": "f_auto,q_auto/skins/zuka/rapper-big-panda"
+            "name": "02_Rapper Big Panda",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/02-rapper-big-panda",
+            "image": "f_auto,q_auto/skins/zuka/02-rapper-big-panda"
         },
         {
             "hero": "Zuka",
-            "name": "Xích Hùng Chiến Giáp",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/xich-hung-chien-giap",
-            "image": "f_auto,q_auto/skins/zuka/xich-hung-chien-giap"
+            "name": "03_Xích Hùng Chiến Giáp",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/03-xich-hung-chien-giap",
+            "image": "f_auto,q_auto/skins/zuka/03-xich-hung-chien-giap"
         }
     ]
 }
