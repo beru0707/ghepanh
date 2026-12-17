@@ -2764,3 +2764,224 @@ button:active{
 .sidebar-header-actions{width:100%}
 .sidebar-header-actions .sidebar-clear-btn{flex:1;text-align:center}
 .sidebar-header-actions:has(> button[hidden]:only-child){display:none}
+
+
+/* ===========================================
+   SKIN PICKER
+=========================================== */
+
+.skin-modal{
+    width:min(780px,100%);
+}
+
+.skin-modal-body{
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding:18px;
+    overflow:hidden;
+}
+
+.skin-results-wrap{
+    flex:1;
+    min-height:200px;
+    overflow:auto;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--bg-card);
+}
+
+.skin-empty{
+    height:100%;
+    min-height:200px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:24px;
+    text-align:center;
+}
+
+.skin-empty.hidden{display:none}
+
+.skin-empty-icon{
+    width:56px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:var(--bg-panel-raised);
+}
+
+.skin-empty h4{
+    font-size:15px;
+    color:var(--ink);
+}
+
+.skin-empty p{
+    max-width:320px;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--ink-dim);
+}
+
+.skin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
+    gap:12px;
+    padding:14px;
+}
+
+.skin-grid.hidden{display:none}
+
+.skin-card{
+    position:relative;
+    aspect-ratio:2 / 3;
+    border-radius:8px;
+    overflow:hidden;
+    border:2px solid var(--line);
+    background:var(--bg-panel-raised);
+    cursor:pointer;
+    transition:border-color .15s, transform .15s;
+}
+
+.skin-card:hover{
+    border-color:var(--gold-dim);
+    transform:translateY(-2px);
+}
+
+.skin-card.selected{
+    border-color:var(--gold-bright);
+    box-shadow:0 0 0 2px rgba(227,195,116,.25);
+}
+
+.skin-card.selected::after{
+    content:"✔";
+    position:absolute;
+    top:6px;
+    left:6px;
+    width:20px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    color:#1a1408;
+    background:var(--gold-bright);
+    border-radius:50%;
+}
+
+.skin-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.skin-card-label{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1px;
+    padding:18px 6px 7px;
+    text-align:center;
+    color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.9);
+    background:linear-gradient(transparent, rgba(8,7,12,.88));
+}
+
+.skin-card-hero{
+    font-size:11px;
+    font-weight:600;
+    color:var(--gold-bright);
+}
+
+.skin-card-name{
+    font-size:12px;
+    font-weight:700;
+    line-height:1.25;
+}
+
+.skin-card.skin-broken{
+    cursor:not-allowed;
+    opacity:.55;
+}
+
+.skin-card.skin-broken img{
+    visibility:hidden;
+}
+
+.skin-card.skin-broken::before{
+    content:"Chưa có ảnh";
+    position:absolute;
+    top:42%;
+    left:0;
+    right:0;
+    text-align:center;
+    font-size:11px;
+    color:var(--ink-faint);
+}
+
+.skin-selected-title{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-dim);
+    margin-bottom:8px;
+}
+
+.skin-tray{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding-bottom:6px;
+}
+
+.skin-tray.hidden{display:none}
+
+.skin-tray .skin-card{
+    flex:0 0 86px;
+    cursor:default;
+}
+
+.skin-tray .skin-card:hover{
+    transform:none;
+    border-color:var(--line);
+}
+
+.skin-card-remove{
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:20px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    font-size:10px;
+    color:#fff;
+    background:var(--danger);
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.skin-card-remove:hover{
+    background:var(--danger-bright);
+}
+
+.modal-btn-primary:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}

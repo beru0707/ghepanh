@@ -37,6 +37,10 @@
                     hidden>
             </label>
 
+            <button id="skinPickerBtn" type="button" title="Tìm và chọn skin có sẵn">
+                🎭 Chọn skin
+            </button>
+
             <div class="mode-switch" role="tablist" aria-label="Chế độ ghép ảnh">
                 <button id="gridModeBtn" class="mode-btn active" type="button">
                     🖼 Ghép lưới
@@ -539,6 +543,56 @@
 
     </div>
 
+    <!-- ========================= -->
+    <!-- Skin Picker Modal -->
+    <!-- ========================= -->
+
+    <div id="skinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="skinModalTitle">
+
+        <div class="crop-modal skin-modal">
+
+            <div class="crop-modal-header">
+                <h3 id="skinModalTitle">🎭 Chọn skin có sẵn</h3>
+                <button id="skinModalCloseBtn" type="button" class="settings-close-btn" title="Đóng">✖</button>
+            </div>
+
+            <div class="skin-modal-body">
+
+                <input
+                    id="skinSearchInput"
+                    class="modal-text-input"
+                    type="search"
+                    placeholder="Tìm theo tên tướng hoặc skin (VD: Hayate Bạch lang)"
+                    autocomplete="off">
+
+                <div class="skin-results-wrap">
+
+                    <div id="skinEmptyState" class="skin-empty">
+                        <div class="skin-empty-icon">🔍</div>
+                        <h4>Tìm kiếm trang phục</h4>
+                        <p id="skinEmptyText">Nhập tên tướng hoặc skin để tìm ảnh trang phục</p>
+                    </div>
+
+                    <div id="skinResults" class="skin-grid hidden"></div>
+
+                </div>
+
+                <div class="skin-selected-section">
+                    <div id="skinSelectedTitle" class="skin-selected-title">Skin bạn đã chọn (0)</div>
+                    <div id="skinSelectedTray" class="skin-tray hidden"></div>
+                </div>
+
+            </div>
+
+            <div class="crop-modal-footer">
+                <button id="skinCancelBtn" type="button" class="modal-btn-secondary">Đóng</button>
+                <button id="skinAddBtn" type="button" class="modal-btn-primary" disabled>➕ Thêm vào danh sách</button>
+            </div>
+
+        </div>
+
+    </div>
+
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <!-- ========================= -->
@@ -564,6 +618,8 @@
     <script src="js/split.js"></script>
 
     <script src="js/app.js"></script>
+
+    <script src="js/skins.js"></script>
 
 </body>
 

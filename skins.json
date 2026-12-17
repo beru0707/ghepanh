@@ -1,0 +1,22 @@
+[
+    {
+        "hero": "Hayate",
+        "name": "Bóng người dưới trăng",
+        "image": "skins/hayate-bong-nguoi-duoi-trang.jpg"
+    },
+    {
+        "hero": "Hayate",
+        "name": "Bạch lang",
+        "image": "skins/hayate-bach-lang.jpg"
+    },
+    {
+        "hero": "Hayate",
+        "name": "Bạch vô thường",
+        "image": "skins/hayate-bach-vo-thuong.jpg"
+    },
+    {
+        "hero": "Hayate",
+        "name": "Bạch ảnh",
+        "image": "skins/hayate-bach-anh.jpg"
+    }
+]
