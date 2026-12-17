@@ -171,25 +171,7 @@ function createSkinCard(skin, inTray){
 
     });
 
-    const label = document.createElement("div");
-
-    label.className = "skin-card-label";
-
-    const hero = document.createElement("span");
-
-    hero.className = "skin-card-hero";
-
-    hero.textContent = skin.hero;
-
-    const name = document.createElement("span");
-
-    name.className = "skin-card-name";
-
-    name.textContent = skin.name;
-
-    label.append(hero, name);
-
-    card.append(img, label);
+    card.append(img);
 
     if(inTray){
 
