@@ -48,12 +48,24 @@ async function loadSkinCatalog(){
 
         const data = await res.json();
 
-        skinCatalog = (Array.isArray(data) ? data : [])
+        // Hỗ trợ cả dạng mảng cũ và dạng { baseUrl, skins: [...] }
+        const list = Array.isArray(data) ? data : (data.skins || []);
+
+        const base = (!Array.isArray(data) && data.baseUrl)
+            ? String(data.baseUrl).replace(/\/+$/, "") + "/"
+            : "";
+
+        const resolveUrl = u => /^(https?:)?\/\//i.test(u) || u.startsWith("data:")
+            ? u
+            : base + String(u).replace(/^\/+/, "");
+
+        skinCatalog = list
             .filter(s => s && s.hero && s.name && s.image)
             .map(s => ({
                 hero: String(s.hero),
                 name: String(s.name),
-                image: String(s.image),
+                image: resolveUrl(String(s.image)),
+                thumb: resolveUrl(String(s.thumb || s.image)),
                 key: normalizeSkinText(s.hero + " " + s.name)
             }));
 
@@ -139,7 +151,7 @@ function createSkinCard(skin, inTray){
 
     const img = document.createElement("img");
 
-    img.src = skin.image;
+    img.src = skin.thumb;
 
     img.alt = skin.hero + " - " + skin.name;
 

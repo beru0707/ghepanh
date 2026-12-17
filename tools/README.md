@@ -1,0 +1,37 @@
+# Kho skin trên Cloudflare R2
+
+Ảnh skin để trên R2, repo chỉ giữ `skins.json` (danh sách nhẹ).
+
+## 1. Tạo bucket (làm một lần)
+
+1. Cloudflare Dashboard → **R2 Object Storage** → **Create bucket** (ví dụ `ghepanh-skins`).
+2. Vào bucket → **Settings** → **Public access** → bật **R2.dev subdomain** (hoặc gắn domain riêng).
+   Copy địa chỉ dạng `https://pub-xxxxxxxx.r2.dev`.
+3. Cũng ở **Settings** → **CORS policy** → dán nội dung `tools/r2-cors.json`
+   (sửa `AllowedOrigins` cho đúng nơi bạn chạy tool). Thiếu bước này thì xuất ảnh bị lỗi canvas.
+4. R2 → **Manage API tokens** → tạo token **Object Read & Write** cho bucket đó.
+   Lưu lại Account ID, Access Key ID, Secret Access Key.
+
+## 2. Chuẩn bị ảnh
+
+Bỏ ảnh gốc vào `skins-src/<Tên tướng>/<Tên skin>.jpg|png|webp`:
+
+    skins-src/Hayate/Bạch lang.jpg
+    skins-src/Hayate/Bạch ảnh.png
+
+## 3. Build và upload
+
+    cd tools
+    npm install
+
+    export R2_PUBLIC_URL="https://pub-xxxxxxxx.r2.dev"
+    export R2_ACCOUNT_ID="..."
+    export R2_ACCESS_KEY_ID="..."
+    export R2_SECRET_ACCESS_KEY="..."
+    export R2_BUCKET="ghepanh-skins"
+
+    npm run build     # tạo skins-out/ (WebP 800px + thumbnail 240px) và ghi ../skins.json
+    npm run upload    # đẩy ảnh lên R2, bỏ qua file đã có
+
+Sau đó commit `skins.json` và push. Thêm skin mới chỉ cần lặp lại bước 2–3.
+Không commit `skins-src/`, `skins-out/`, `.env` (đã nằm trong `.gitignore`).
