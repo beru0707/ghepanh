@@ -349,7 +349,17 @@ function clearImages() {
 
     renderSidebar();
 
-    clearPreview();
+    // renderPreview() đặt lại kích thước canvas về 0 khi không còn ảnh,
+    // nhờ đó CSS ẩn canvas cũ đi (clearPreview() chỉ xóa pixel).
+    if (typeof renderPreview === "function") {
+
+        renderPreview();
+
+    } else {
+
+        clearPreview();
+
+    }
 
     updateImageCount();
 
