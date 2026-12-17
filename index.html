@@ -558,12 +558,21 @@
 
             <div class="skin-modal-body">
 
-                <input
-                    id="skinSearchInput"
-                    class="modal-text-input"
-                    type="search"
-                    placeholder="Tìm theo tên tướng hoặc skin (VD: Hayate Bạch lang)"
-                    autocomplete="off">
+                <div class="skin-search-row">
+                    <input
+                        id="skinSearchInput"
+                        class="modal-text-input"
+                        type="search"
+                        placeholder="Tìm theo tên tướng hoặc skin (VD: Hayate Bạch lang)"
+                        autocomplete="off">
+
+                    <select id="skinSortSelect" class="skin-sort-select" title="Sắp xếp kết quả">
+                        <option value="default">Mặc định</option>
+                        <option value="name-asc">Tên skin A → Z</option>
+                        <option value="name-desc">Tên skin Z → A</option>
+                        <option value="hero-asc">Tên tướng A → Z</option>
+                    </select>
+                </div>
 
                 <div class="skin-results-wrap">
 

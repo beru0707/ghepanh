@@ -175,8 +175,8 @@ if(!REPLACE){
 const merged = new Map(previous.map(s => [s.hero + "|" + s.name, s]));
 for(const s of skins) merged.set(s.hero + "|" + s.name, s);
 
-const allSkins = [...merged.values()].sort((a, b) =>
-    a.hero.localeCompare(b.hero, "vi") || a.name.localeCompare(b.name, "vi"));
+// Giữ nguyên thứ tự trong skins.json cũ (bạn có thể tự xếp tay), skin mới nối vào cuối.
+const allSkins = [...merged.values()];
 
 const manifest = { baseUrl, skins: allSkins };
 

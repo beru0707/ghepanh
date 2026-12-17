@@ -14,6 +14,7 @@ const skinSelectedTray = document.getElementById("skinSelectedTray");
 const skinSelectedTitle = document.getElementById("skinSelectedTitle");
 const skinCancelBtn = document.getElementById("skinCancelBtn");
 const skinAddBtn = document.getElementById("skinAddBtn");
+const skinSortSelect = document.getElementById("skinSortSelect");
 
 let skinCatalog = null;          // null = chưa tải
 let skinLoadError = false;
@@ -61,7 +62,8 @@ async function loadSkinCatalog(){
 
         skinCatalog = list
             .filter(s => s && s.hero && s.name && s.image)
-            .map(s => ({
+            .map((s, i) => ({
+                order: i,          // thứ tự gốc trong skins.json
                 hero: String(s.hero),
                 name: String(s.name),
                 image: resolveUrl(String(s.image)),
@@ -101,6 +103,40 @@ function setSkinEmpty(show, text){
 
 }
 
+const skinCollator = new Intl.Collator("vi");
+
+/* Sắp xếp kết quả theo kiểu đang chọn. "default" giữ đúng thứ tự trong skins.json */
+
+function sortSkins(list){
+
+    const mode = skinSortSelect ? skinSortSelect.value : "default";
+
+    const byOrder = (a, b) => a.order - b.order;
+
+    const sorted = [...list];
+
+    if(mode === "name-asc"){
+
+        sorted.sort((a, b) => skinCollator.compare(a.name, b.name) || byOrder(a, b));
+
+    }else if(mode === "name-desc"){
+
+        sorted.sort((a, b) => skinCollator.compare(b.name, a.name) || byOrder(a, b));
+
+    }else if(mode === "hero-asc"){
+
+        sorted.sort((a, b) => skinCollator.compare(a.hero, b.hero) || byOrder(a, b));
+
+    }else{
+
+        sorted.sort(byOrder);
+
+    }
+
+    return sorted;
+
+}
+
 function renderSkinResults(){
 
     const query = normalizeSkinText(skinSearchInput.value);
@@ -123,8 +159,10 @@ function renderSkinResults(){
 
     const tokens = query.split(/\s+/);
 
-    const matches = skinCatalog.filter(
-        s => tokens.every(t => s.key.includes(t))
+    const matches = sortSkins(
+        skinCatalog.filter(
+            s => tokens.every(t => s.key.includes(t))
+        )
     );
 
     if(matches.length === 0){
@@ -380,6 +418,8 @@ if(skinPickerBtn){
     skinAddBtn.addEventListener("click", addSelectedSkins);
 
     skinSearchInput.addEventListener("input", renderSkinResults);
+
+    skinSortSelect.addEventListener("change", renderSkinResults);
 
     skinModal.addEventListener("mousedown", e => {
 
