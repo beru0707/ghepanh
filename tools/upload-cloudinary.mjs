@@ -14,13 +14,14 @@
    Chạy lại nhiều lần an toàn: ảnh đã có trên Cloudinary sẽ không bị upload lại.
 */
 
-import { readdir, writeFile, stat } from "node:fs/promises";
+import { readdir, readFile, writeFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { v2 as cloudinary } from "cloudinary";
 
 const DRY = process.argv.includes("--dry");
+const REPLACE = process.argv.includes("--replace");   // bỏ qua skins.json cũ, tạo lại từ đầu
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(here, process.env.SRC_DIR || "../skins-src");
@@ -152,15 +153,37 @@ const skins = jobs
         image: FULL + "/" + j.publicId
     }));
 
-const manifest = {
-    baseUrl: `https://res.cloudinary.com/${CLOUD}/image/upload`,
-    skins
-};
-
+const baseUrl = `https://res.cloudinary.com/${CLOUD}/image/upload`;
 const target = path.resolve(here, "../skins.json");
+
+/* Gộp với skins.json hiện có để chỉ cần bỏ skin MỚI vào skins-src
+   (thêm --replace để tạo lại danh sách từ đầu, chỉ gồm ảnh đang có trong skins-src) */
+
+let previous = [];
+
+if(!REPLACE){
+    try{
+        const old = JSON.parse(await readFile(target, "utf8"));
+        if(!Array.isArray(old) && old.baseUrl === baseUrl){
+            previous = old.skins || [];
+        }else if(old && !Array.isArray(old) && old.baseUrl){
+            console.warn("⚠ skins.json cũ dùng cloud khác (" + old.baseUrl + "), không gộp.");
+        }
+    }catch{ /* chưa có skins.json */ }
+}
+
+const merged = new Map(previous.map(s => [s.hero + "|" + s.name, s]));
+for(const s of skins) merged.set(s.hero + "|" + s.name, s);
+
+const allSkins = [...merged.values()].sort((a, b) =>
+    a.hero.localeCompare(b.hero, "vi") || a.name.localeCompare(b.name, "vi"));
+
+const manifest = { baseUrl, skins: allSkins };
+
 await writeFile(target, JSON.stringify(manifest, null, 4) + "\n");
 
-console.log(`\nXong: ${skins.length} skin (${existing} đã có sẵn trên Cloudinary), ${failed.length} lỗi.`);
+console.log(`\nXong: ${skins.length} skin lần này (${existing} đã có sẵn trên Cloudinary), ${failed.length} lỗi.`);
+console.log(`Tổng trong skins.json: ${allSkins.length} skin.`);
 console.log("Đã ghi " + target);
 if(DRY) console.log("(chế độ --dry: chưa upload gì cả)");
 if(failed.length) console.log("Chạy lại lệnh để thử upload các skin bị lỗi.");

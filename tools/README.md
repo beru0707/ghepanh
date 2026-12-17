@@ -13,6 +13,9 @@
    tạo bằng URL (`w_240`). Script ghi `skins.json`; commit và push file đó là xong.
    Chạy lại nhiều lần an toàn (ảnh đã có sẽ bỏ qua). Thêm `-- --dry` để chỉ sinh `skins.json`.
 
+   **Thêm skin mới:** chỉ cần bỏ skin mới vào `skins-src` rồi chạy lại. Script gộp với `skins.json`
+   hiện có, nên không cần giữ ảnh cũ trên máy. Thêm `-- --replace` nếu muốn tạo lại danh sách từ đầu.
+
 ---
 
 # (Tùy chọn) Kho skin trên Cloudflare R2
