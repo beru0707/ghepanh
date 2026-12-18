@@ -171,8 +171,11 @@ function sortSkins(list){
 
     }else{
 
-        // Mặc định: gom theo tướng, trong mỗi tướng xếp theo số thứ tự (01, 02...);
-        // skin không có số xếp sau cùng, giữ thứ tự trong skins.json
+        // Mặc định: gom theo tướng; trong mỗi tướng xếp theo số thứ tự GIẢM DẦN (số lớn lên đầu).
+        // "num-asc" là chiều ngược lại (số nhỏ lên đầu). Skin không có số luôn xếp cuối,
+        // giữ thứ tự trong skins.json.
+
+        const dir = mode === "num-asc" ? 1 : -1;
 
         sorted.sort((a, b) => {
 
@@ -181,10 +184,14 @@ function sortSkins(list){
 
             if(ra !== rb) return ra - rb;
 
-            const na = a.sort === null ? Infinity : a.sort;
-            const nb = b.sort === null ? Infinity : b.sort;
+            if(a.sort !== b.sort){
 
-            if(na !== nb) return na < nb ? -1 : 1;
+                if(a.sort === null) return 1;
+                if(b.sort === null) return -1;
+
+                return (a.sort - b.sort) * dir;
+
+            }
 
             return byOrder(a, b);
 
