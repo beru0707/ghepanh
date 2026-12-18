@@ -21,6 +21,7 @@ let skinCatalog = null;          // null = chưa tải
 let skinLoadError = false;
 let skinSelected = [];           // các mục catalog đang được chọn (giữ thứ tự chọn)
 const skinBrokenImages = new Set();
+const skinHeroRank = new Map();
 let skinAdding = false;
 
 
@@ -61,16 +62,56 @@ async function loadSkinCatalog(){
             ? u
             : base + String(u).replace(/^\/+/, "");
 
-        skinCatalog = list
+        // Chuẩn hóa: tên "01_ECHO" -> "ECHO" + số thứ tự 1; bỏ mục trùng (ưu tiên mục có số)
+        const byKey = new Map();
+
+        list
             .filter(s => s && s.hero && s.name && s.image)
-            .map((s, i) => ({
-                order: i,          // thứ tự gốc trong skins.json
-                hero: String(s.hero),
-                name: String(s.name),
-                image: resolveUrl(String(s.image)),
-                thumb: resolveUrl(String(s.thumb || s.image)),
-                key: normalizeSkinText(s.hero + " " + s.name)
-            }));
+            .forEach(s => {
+
+                let name = String(s.name);
+
+                let sort = (s.sort !== undefined && s.sort !== null && s.sort !== "" && Number.isFinite(Number(s.sort)))
+                    ? Number(s.sort)
+                    : null;
+
+                const m = name.match(/^(\d{1,3})\s*_\s*(.+)$/);
+
+                if(m){
+
+                    name = m[2].trim();
+
+                    if(sort === null) sort = Number(m[1]);
+
+                }
+
+                const key = s.hero + "|" + name;
+
+                const cur = byKey.get(key);
+
+                if(cur && !(sort !== null && cur.sort === null)) return;
+
+                byKey.set(key, {
+                    hero: String(s.hero),
+                    name,
+                    sort,
+                    image: resolveUrl(String(s.image)),
+                    thumb: resolveUrl(String(s.thumb || s.image)),
+                    key: normalizeSkinText(s.hero + " " + name)
+                });
+
+            });
+
+        skinCatalog = [...byKey.values()].map((s, i) => ({ ...s, order: i }));
+
+        // Thứ hạng của tướng theo lần xuất hiện đầu tiên trong skins.json
+        skinHeroRank.clear();
+
+        skinCatalog.forEach(sk => {
+
+            if(!skinHeroRank.has(sk.hero)) skinHeroRank.set(sk.hero, sk.order);
+
+        });
 
         skinLoadError = false;
 
@@ -130,7 +171,24 @@ function sortSkins(list){
 
     }else{
 
-        sorted.sort(byOrder);
+        // Mặc định: gom theo tướng, trong mỗi tướng xếp theo số thứ tự (01, 02...);
+        // skin không có số xếp sau cùng, giữ thứ tự trong skins.json
+
+        sorted.sort((a, b) => {
+
+            const ra = skinHeroRank.get(a.hero);
+            const rb = skinHeroRank.get(b.hero);
+
+            if(ra !== rb) return ra - rb;
+
+            const na = a.sort === null ? Infinity : a.sort;
+            const nb = b.sort === null ? Infinity : b.sort;
+
+            if(na !== nb) return na < nb ? -1 : 1;
+
+            return byOrder(a, b);
+
+        });
 
     }
 

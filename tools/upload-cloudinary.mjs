@@ -1,17 +1,32 @@
-/* Upload ảnh skin lên Cloudinary và sinh ../skins.json
+/* Upload ảnh skin lên Cloudinary và cập nhật ../skins.json
 
    Cấu trúc thư mục nguồn (mặc định ../skins-src):
        skins-src/<Tên tướng>/<Tên skin>.(jpg|png|webp)
+   Đặt tên file "01_<Tên skin>.jpg": số ở đầu (01, 02, ...) là thứ tự hiển thị mặc định,
+   phần sau dấu "_" là tên skin. File không có số sẽ xếp sau các skin có số.
+
+   Một skin được nhận diện bằng cặp (tên tướng, tên skin) KHÔNG tính số thứ tự.
+   => Đổi số (01_ -> 03_) chỉ cập nhật thứ tự trong skins.json, KHÔNG upload ảnh mới.
+   => Skin đã có trong skins.json luôn dùng lại đúng ảnh đã upload.
+   => Đổi TÊN skin (ví dụ sửa chính tả) được coi là skin mới: ảnh mới được upload,
+      skin cũ vẫn còn trong danh sách trừ khi dùng --sync.
 
    Biến môi trường:
        CLOUDINARY_URL   cloudinary://<api_key>:<api_secret>@<cloud_name>
                         (Cloudinary Console -> Settings -> API Keys -> "API environment variable")
-   Tùy chọn:
+   Tùy chọn môi trường:
        SRC_DIR          thư mục nguồn (mặc định ../skins-src)
        FOLDER           thư mục gốc trên Cloudinary (mặc định "skins")
 
-   Chạy thử không upload (chỉ sinh skins.json):  node upload-cloudinary.mjs --dry
-   Chạy lại nhiều lần an toàn: ảnh đã có trên Cloudinary sẽ không bị upload lại.
+   Cờ dòng lệnh:
+       --dry            không upload, chỉ cập nhật skins.json
+       --replace        bỏ qua skins.json cũ, tạo lại từ đầu (chỉ gồm ảnh trong skins-src)
+       --sync           với mỗi tướng có thư mục trong skins-src: danh sách của tướng đó
+                        lấy theo thư mục (skin không còn file nguồn sẽ bị bỏ khỏi skins.json).
+                        Dùng khi thư mục của tướng chứa ĐỦ tất cả skin của tướng.
+       --prune          liệt kê ảnh trên Cloudinary (trong thư mục FOLDER) mà skins.json
+                        không còn dùng. Thêm --yes để thực sự xóa chúng.
+       --yes            xác nhận xóa cho --prune
 */
 
 import { readdir, readFile, writeFile, stat } from "node:fs/promises";
@@ -20,8 +35,12 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { v2 as cloudinary } from "cloudinary";
 
-const DRY = process.argv.includes("--dry");
-const REPLACE = process.argv.includes("--replace");   // bỏ qua skins.json cũ, tạo lại từ đầu
+const has = flag => process.argv.includes(flag);
+const DRY = has("--dry");
+const REPLACE = has("--replace");
+const SYNC = has("--sync");
+const PRUNE = has("--prune");
+const YES = has("--yes");
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(here, process.env.SRC_DIR || "../skins-src");
@@ -29,13 +48,22 @@ const ROOT = (process.env.FOLDER || "skins").replace(/^\/+|\/+$/g, "");
 
 const cfg = cloudinary.config();
 const CLOUD = cfg.cloud_name || process.env.CLOUDINARY_CLOUD_NAME;
+const HAS_KEYS = Boolean(cfg.api_key && cfg.api_secret);
 
 if(!CLOUD){
     console.error("Thiếu CLOUDINARY_URL (hoặc CLOUDINARY_CLOUD_NAME khi chạy --dry).");
     process.exit(1);
 }
-if(!DRY && !(cfg.api_key && cfg.api_secret)){
+if(!DRY && !HAS_KEYS){
     console.error("CLOUDINARY_URL phải có dạng cloudinary://<api_key>:<api_secret>@<cloud_name>");
+    process.exit(1);
+}
+if(PRUNE && DRY){
+    console.error("--prune cần kết nối Cloudinary, không dùng cùng --dry.");
+    process.exit(1);
+}
+if(PRUNE && !HAS_KEYS){
+    console.error("--prune cần CLOUDINARY_URL đầy đủ (api_key và api_secret).");
     process.exit(1);
 }
 
@@ -48,6 +76,7 @@ const FULL_WIDTH = 800;       // ảnh upload đã thu nhỏ để tiết kiệm
 const THUMB = "c_limit,w_240,f_auto,q_auto";
 const FULL = "f_auto,q_auto";
 const EXTS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+const NUM_PREFIX = /^(\d{1,3})\s*_\s*(.+)$/;
 
 const slug = text =>
     text.normalize("NFD")
@@ -57,10 +86,64 @@ const slug = text =>
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "") || "skin";
 
-/* ---------- gom danh sách ---------- */
+// Khóa nhận diện skin: không phân biệt hoa/thường, khoảng trắng thừa, kiểu gõ dấu (NFC/NFD)
+const norm = s => String(s).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+const keyOf = (hero, name) => norm(hero) + "|" + norm(name);
+
+// "f_auto,q_auto/skins/liliana/02-than-tuong" -> "skins/liliana/02-than-tuong"
+function publicIdFromUrl(url){
+    const s = String(url || "");
+    const i = s.indexOf(ROOT + "/");
+    return i >= 0 ? s.slice(i) : null;
+}
+
+const baseUrl = `https://res.cloudinary.com/${CLOUD}/image/upload`;
+const target = path.resolve(here, "../skins.json");
+
+/* ---------- đọc skins.json hiện có ---------- */
+
+let previous = [];
+
+if(!REPLACE){
+    try{
+        const old = JSON.parse(await readFile(target, "utf8"));
+        if(!Array.isArray(old) && old.baseUrl === baseUrl){
+            previous = old.skins || [];
+        }else if(old && !Array.isArray(old) && old.baseUrl){
+            console.warn("⚠ skins.json cũ dùng cloud khác (" + old.baseUrl + "), không gộp.");
+        }
+    }catch{ /* chưa có skins.json */ }
+}
+
+// Dọn mục cũ: tên "01_ECHO" -> tên "ECHO" + sort 1
+function normalizeEntry(s){
+    const m = String(s.name).match(NUM_PREFIX);
+    if(!m) return s;
+    return { ...s, name: m[2].trim(), sort: s.sort !== undefined ? s.sort : Number(m[1]) };
+}
+
+// merged: key -> mục skin (giữ nguyên thứ tự xuất hiện); bỏ mục trùng (ưu tiên mục có số)
+const merged = new Map();
+
+for(const raw of previous){
+    const s = normalizeEntry(raw);
+    const key = keyOf(s.hero, s.name);
+    const cur = merged.get(key);
+    if(!cur || (s.sort !== undefined && cur.sort === undefined)) merged.set(key, s);
+}
+
+const previousIds = new Map();   // key -> public id đã upload trước đó
+const used = new Set();          // mọi public id đang dùng (tránh trùng khi đặt tên mới)
+
+for(const [key, s] of merged){
+    const id = publicIdFromUrl(s.image);
+    if(id){ previousIds.set(key, id); used.add(id); }
+}
+
+/* ---------- gom danh sách file trong skins-src ---------- */
 
 const jobs = [];
-const used = new Set();
+const seenKeys = new Map();      // key -> tên file đã nhận
 
 const heroDirs = (await readdir(SRC, { withFileTypes: true }))
     .filter(d => d.isDirectory())
@@ -74,19 +157,38 @@ for(const dir of heroDirs){
 
     for(const file of files){
 
-        const name = path.basename(file, path.extname(file));
-        const heroSlug = slug(dir.name);
+        const base = path.basename(file, path.extname(file));
+        const m = base.match(NUM_PREFIX);
+        const sort = m ? Number(m[1]) : null;
+        const name = (m ? m[2] : base).trim();
+        const key = keyOf(dir.name, name);
 
-        let skinSlug = slug(name);
-        for(let n = 2; used.has(heroSlug + "/" + skinSlug); n++) skinSlug = slug(name) + "-" + n;
-        used.add(heroSlug + "/" + skinSlug);
+        if(seenKeys.has(key)){
+            console.warn(`⚠ Trùng skin "${dir.name} / ${name}": giữ "${seenKeys.get(key)}", bỏ qua "${file}".`);
+            continue;
+        }
+        seenKeys.set(key, file);
+
+        // Skin đã có trong skins.json: dùng lại đúng ảnh cũ (đổi số/thứ tự không upload lại)
+        let publicId = previousIds.get(key);
+
+        if(!publicId){
+            const heroSlug = slug(dir.name);
+            const stem = ROOT + "/" + heroSlug + "/" + slug(name);
+            publicId = stem;
+            for(let n = 2; used.has(publicId); n++) publicId = stem + "-" + n;
+            used.add(publicId);
+        }
 
         jobs.push({
+            key,
             hero: dir.name,
             name,
+            sort,
             input: path.join(SRC, dir.name, file),
-            folder: ROOT + "/" + heroSlug,
-            publicId: ROOT + "/" + heroSlug + "/" + skinSlug
+            folder: publicId.slice(0, publicId.lastIndexOf("/")),
+            publicId,
+            reused: previousIds.has(key)
         });
     }
 }
@@ -117,7 +219,7 @@ async function uploadOne(job){
     }
 }
 
-let done = 0, existing = 0;
+let done = 0, existing = 0, uploadedNew = 0;
 const failed = [];
 
 async function worker(queue){
@@ -126,10 +228,10 @@ async function worker(queue){
         try{
             if(!DRY){
                 const res = await uploadOne(job);
-                if(res.existing) existing++;
+                if(res.existing) existing++; else uploadedNew++;
             }
             done++;
-            console.log(`✔ [${done}/${jobs.length}] ${job.hero} / ${job.name}`);
+            console.log(`✔ [${done}/${jobs.length}] ${job.hero} / ${job.name}` + (job.sort !== null ? `  (số ${job.sort})` : ""));
         }catch(err){
             failed.push(job);
             console.error(`✖ ${job.hero} / ${job.name}: ${err && err.message ? err.message : err}`);
@@ -140,50 +242,112 @@ async function worker(queue){
 const queue = [...jobs];
 await Promise.all([worker(queue), worker(queue), worker(queue)]);
 
-/* ---------- skins.json (chỉ gồm các skin đã upload thành công) ---------- */
+/* ---------- cập nhật skins.json ---------- */
 
 const failedSet = new Set(failed);
 
-const skins = jobs
-    .filter(j => !failedSet.has(j))
-    .map(j => ({
+// File trong skins-src là bản mới nhất: ghi đè mục cùng (tướng, tên), kể cả số thứ tự
+for(const j of jobs){
+    if(failedSet.has(j)) continue;
+    merged.set(j.key, {
         hero: j.hero,
         name: j.name,
+        ...(j.sort !== null && { sort: j.sort }),
         thumb: THUMB + "/" + j.publicId,
         image: FULL + "/" + j.publicId
-    }));
-
-const baseUrl = `https://res.cloudinary.com/${CLOUD}/image/upload`;
-const target = path.resolve(here, "../skins.json");
-
-/* Gộp với skins.json hiện có để chỉ cần bỏ skin MỚI vào skins-src
-   (thêm --replace để tạo lại danh sách từ đầu, chỉ gồm ảnh đang có trong skins-src) */
-
-let previous = [];
-
-if(!REPLACE){
-    try{
-        const old = JSON.parse(await readFile(target, "utf8"));
-        if(!Array.isArray(old) && old.baseUrl === baseUrl){
-            previous = old.skins || [];
-        }else if(old && !Array.isArray(old) && old.baseUrl){
-            console.warn("⚠ skins.json cũ dùng cloud khác (" + old.baseUrl + "), không gộp.");
-        }
-    }catch{ /* chưa có skins.json */ }
+    });
 }
 
-const merged = new Map(previous.map(s => [s.hero + "|" + s.name, s]));
-for(const s of skins) merged.set(s.hero + "|" + s.name, s);
+// Skin có trong skins.json nhưng không còn file trong thư mục của tướng đó (đổi tên / đã xóa?)
+const heroesInSrc = new Set(jobs.map(j => norm(j.hero)));
+const jobKeys = new Set(jobs.map(j => j.key));
+const stale = [...merged.entries()].filter(([key, s]) => heroesInSrc.has(norm(s.hero)) && !jobKeys.has(key));
 
-// Giữ nguyên thứ tự trong skins.json cũ (bạn có thể tự xếp tay), skin mới nối vào cuối.
+if(stale.length){
+
+    const byHero = new Map();
+    for(const [, s] of stale) byHero.set(s.hero, [...(byHero.get(s.hero) || []), s.name]);
+
+    if(SYNC){
+        for(const [key] of stale) merged.delete(key);
+        for(const [hero, names] of byHero) console.log(`🗑 --sync: bỏ khỏi skins.json (${hero}): ${names.join(", ")}`);
+    }else{
+        for(const [hero, names] of byHero){
+            console.log(`ℹ ${hero}: ${names.length} skin trong skins.json không có file trong skins-src (giữ nguyên): ${names.slice(0, 6).join(", ")}${names.length > 6 ? ", ..." : ""}`);
+        }
+        console.log("  Nếu bạn đã ĐỔI TÊN skin thì thêm --sync để bỏ tên cũ (chỉ dùng khi thư mục của tướng có đủ skin).");
+    }
+}
+
 const allSkins = [...merged.values()];
 
-const manifest = { baseUrl, skins: allSkins };
+await writeFile(target, JSON.stringify({ baseUrl, skins: allSkins }, null, 4) + "\n");
 
-await writeFile(target, JSON.stringify(manifest, null, 4) + "\n");
-
-console.log(`\nXong: ${skins.length} skin lần này (${existing} đã có sẵn trên Cloudinary), ${failed.length} lỗi.`);
+console.log(`\nXong: ${jobs.length} file lần này (${uploadedNew} ảnh mới, ${existing} đã có sẵn trên Cloudinary), ${failed.length} lỗi.`);
 console.log(`Tổng trong skins.json: ${allSkins.length} skin.`);
 console.log("Đã ghi " + target);
 if(DRY) console.log("(chế độ --dry: chưa upload gì cả)");
 if(failed.length) console.log("Chạy lại lệnh để thử upload các skin bị lỗi.");
+
+/* ---------- dọn ảnh thừa trên Cloudinary ---------- */
+
+if(PRUNE){
+
+    console.log("\n=== Dọn ảnh thừa (--prune) ===");
+
+    if(failed.length){
+        console.error("Có skin upload lỗi, bỏ qua bước dọn để tránh xóa nhầm. Hãy chạy lại sau khi hết lỗi.");
+        process.exit(1);
+    }
+    if(allSkins.length === 0){
+        console.error("skins.json đang trống, bỏ qua bước dọn.");
+        process.exit(1);
+    }
+
+    const referenced = new Set();
+    for(const s of allSkins){
+        for(const u of [s.image, s.thumb]){
+            const id = publicIdFromUrl(u);
+            if(id) referenced.add(id);
+        }
+    }
+
+    const remote = [];
+    let cursor;
+
+    do{
+        const page = await cloudinary.api.resources({
+            type: "upload",
+            resource_type: "image",
+            prefix: ROOT + "/",
+            max_results: 500,
+            ...(cursor && { next_cursor: cursor })
+        });
+        for(const r of page.resources || []) remote.push(r.public_id);
+        cursor = page.next_cursor;
+    }while(cursor);
+
+    // chỉ động tới ảnh nằm trong thư mục FOLDER, không bao giờ đụng ngoài đó
+    const orphans = remote.filter(id => id.startsWith(ROOT + "/") && !referenced.has(id));
+
+    console.log(`Trên Cloudinary (${ROOT}/): ${remote.length} ảnh; skins.json đang dùng ${referenced.size}; thừa: ${orphans.length}.`);
+
+    if(orphans.length === 0){
+        console.log("Không có ảnh thừa.");
+    }else{
+        orphans.slice(0, 50).forEach(id => console.log("  - " + id));
+        if(orphans.length > 50) console.log(`  ... và ${orphans.length - 50} ảnh nữa`);
+
+        if(!YES){
+            console.log("\nChưa xóa gì. Kiểm tra danh sách trên, nếu đúng thì chạy lại thêm --yes để xóa.");
+        }else{
+            let removed = 0;
+            for(let i = 0; i < orphans.length; i += 100){
+                const batch = orphans.slice(i, i + 100);
+                await cloudinary.api.delete_resources(batch, { type: "upload", resource_type: "image", invalidate: true });
+                removed += batch.length;
+            }
+            console.log(`\nĐã xóa ${removed} ảnh thừa.`);
+        }
+    }
+}

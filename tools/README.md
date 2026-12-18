@@ -2,7 +2,9 @@
 
 1. Cloudinary Console → **Settings** (bánh răng) → **API Keys** → copy **API environment variable**
    (dạng `cloudinary://<key>:<secret>@<cloud_name>`). Giữ bí mật, không commit, không gửi vào chat.
-2. Bỏ ảnh gốc vào `skins-src/<Tên tướng>/<Tên skin>.jpg|png|webp`.
+2. Bỏ ảnh gốc vào `skins-src/<Tên tướng>/01_<Tên skin>.jpg|png|webp`.
+   Số ở đầu (`01`, `02`, ...) là thứ tự hiển thị mặc định của skin trong tướng đó; phần sau dấu `_` là tên skin.
+   File không có số vẫn dùng được, chỉ xếp sau các skin có số.
 3. Chạy trong thư mục `tools` (PowerShell):
 
        npm install
@@ -14,7 +16,23 @@
    Chạy lại nhiều lần an toàn (ảnh đã có sẽ bỏ qua). Thêm `-- --dry` để chỉ sinh `skins.json`.
 
    **Thêm skin mới:** chỉ cần bỏ skin mới vào `skins-src` rồi chạy lại. Script gộp với `skins.json`
-   hiện có, nên không cần giữ ảnh cũ trên máy. Thêm `-- --replace` nếu muốn tạo lại danh sách từ đầu.
+   hiện có, nên không cần giữ ảnh cũ trên máy.
+
+   **Đổi số thứ tự (01_ -> 03_):** đổi tên file rồi chạy lại. Chỉ thứ tự trong `skins.json` thay đổi,
+   **không upload ảnh mới**, vì skin được nhận diện theo (tên tướng, tên skin), không tính số.
+   Chỉ cần file của skin đó có trong `skins-src` (không cần có đủ cả tướng).
+
+   **Đổi tên skin (sửa chính tả):** được coi là skin mới (ảnh mới được upload). Dùng thêm `-- --sync`
+   để bỏ tên cũ khỏi `skins.json` (chỉ dùng khi thư mục của tướng đó chứa đủ tất cả skin của tướng).
+
+   **Dọn ảnh thừa trên Cloudinary** (ảnh không còn trong `skins.json`, ví dụ bản trùng từ lần trước):
+
+       npm run cloudinary -- --prune          (chỉ liệt kê, chưa xóa gì)
+       npm run cloudinary -- --prune --yes    (xóa thật)
+
+   Chỉ động tới thư mục `skins/` trên Cloudinary; `Shop acc`, `samples`... không bị đụng.
+
+   Các cờ khác: `-- --dry` (không upload), `-- --replace` (tạo lại danh sách từ đầu).
 
 ---
 
