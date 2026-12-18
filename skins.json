@@ -1050,6 +1050,20 @@
             "sort": 1,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/aleister/am-duong-su",
             "image": "f_auto,q_auto/skins/aleister/am-duong-su"
+        },
+        {
+            "hero": "Butterfly",
+            "name": "Bình Minh Tận Thếv2",
+            "sort": 1,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/butterfly/binh-minh-tan-thev2",
+            "image": "f_auto,q_auto/skins/butterfly/binh-minh-tan-thev2"
+        },
+        {
+            "hero": "Butterfly",
+            "name": "Bình Minh Tận Thếv4",
+            "sort": 1,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/butterfly/binh-minh-tan-thev4",
+            "image": "f_auto,q_auto/skins/butterfly/binh-minh-tan-thev4"
         }
     ]
 }
