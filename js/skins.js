@@ -149,7 +149,7 @@ const skinCollator = new Intl.Collator("vi");
 
 /* Sắp xếp kết quả theo kiểu đang chọn. "default" giữ đúng thứ tự trong skins.json */
 
-function sortSkins(list){
+function sortSkins(list, tokens){
 
     const mode = skinSortSelect ? skinSortSelect.value : "default";
 
@@ -175,9 +175,18 @@ function sortSkins(list){
         // "num-asc" là chiều ngược lại (số nhỏ lên đầu). Skin không có số luôn xếp cuối,
         // giữ thứ tự trong skins.json.
 
+        // Khi đang tìm kiếm: skin có TÊN TƯỚNG khớp từ khóa xếp trước, skin chỉ khớp tên skin xếp sau.
+
         const dir = mode === "num-asc" ? 1 : -1;
 
+        const tier = s => (tokens && tokens.length && tokens.every(t => normalizeSkinText(s.hero).includes(t))) ? 0 : 1;
+
         sorted.sort((a, b) => {
+
+            const ta = tier(a);
+            const tb = tier(b);
+
+            if(ta !== tb) return ta - tb;
 
             const ra = skinHeroRank.get(a.hero);
             const rb = skinHeroRank.get(b.hero);
@@ -228,7 +237,8 @@ function renderSkinResults(){
     const matches = sortSkins(
         skinCatalog.filter(
             s => tokens.every(t => s.key.includes(t))
-        )
+        ),
+        tokens
     );
 
     if(matches.length === 0){
