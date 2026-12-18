@@ -396,28 +396,28 @@
         {
             "hero": "Elsu",
             "name": "Xạ thủ tinh linh",
-            "sort": 1,
+            "sort": 2,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/xa-thu-tinh-linh",
             "image": "f_auto,q_auto/skins/elsu/xa-thu-tinh-linh"
         },
         {
             "hero": "Elsu",
             "name": "Guitar tình ái",
-            "sort": 2,
+            "sort": 4,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/guitar-tinh-ai",
             "image": "f_auto,q_auto/skins/elsu/guitar-tinh-ai"
         },
         {
             "hero": "Elsu",
             "name": "Xạ Thần Mộng Giới",
-            "sort": 3,
+            "sort": 5,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/xa-than-mong-gioi",
             "image": "f_auto,q_auto/skins/elsu/xa-than-mong-gioi"
         },
         {
             "hero": "Elsu",
             "name": "Sứ giả tận thế",
-            "sort": 4,
+            "sort": 7,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/su-gia-tan-the",
             "image": "f_auto,q_auto/skins/elsu/su-gia-tan-the"
         },
@@ -837,7 +837,7 @@
         {
             "hero": "Natalya",
             "name": "Nghiệp hỏa yêu hậu",
-            "sort": 5,
+            "sort": 6,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/natalya/nghiep-hoa-yeu-hau",
             "image": "f_auto,q_auto/skins/natalya/nghiep-hoa-yeu-hau"
         },
@@ -851,28 +851,28 @@
         {
             "hero": "Ngộ Không",
             "name": "Tề thiên ma hầu",
-            "sort": 2,
+            "sort": 3,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau",
             "image": "f_auto,q_auto/skins/ngo-khong/te-thien-ma-hau"
         },
         {
             "hero": "Ngộ Không",
             "name": "Đặc vụ băng hầu",
-            "sort": 3,
+            "sort": 4,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau",
             "image": "f_auto,q_auto/skins/ngo-khong/dac-vu-bang-hau"
         },
         {
             "hero": "Ngộ Không",
             "name": "Siêu việt",
-            "sort": 5,
+            "sort": 6,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/sieu-viet",
             "image": "f_auto,q_auto/skins/ngo-khong/sieu-viet"
         },
         {
             "hero": "Ngộ Không",
             "name": "Tân niên Võ thần",
-            "sort": 6,
+            "sort": 7,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than",
             "image": "f_auto,q_auto/skins/ngo-khong/tan-nien-vo-than"
         },
@@ -1103,28 +1103,28 @@
         {
             "hero": "Valhein",
             "name": "Chiến thần ẩm thực",
-            "sort": 5,
+            "sort": 6,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/chien-than-am-thuc",
             "image": "f_auto,q_auto/skins/valhein/chien-than-am-thuc"
         },
         {
             "hero": "Valhein",
             "name": "Vũ khí tối thượng",
-            "sort": 7,
+            "sort": 8,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/vu-khi-toi-thuong",
             "image": "f_auto,q_auto/skins/valhein/vu-khi-toi-thuong"
         },
         {
             "hero": "Valhein",
             "name": "Xạ thần Kagutsuchiv1",
-            "sort": 8,
+            "sort": 9,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/xa-than-kagutsuchiv1",
             "image": "f_auto,q_auto/skins/valhein/xa-than-kagutsuchiv1"
         },
         {
             "hero": "Valhein",
             "name": "Xạ thần Kagutsuchiv3",
-            "sort": 8,
+            "sort": 9,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/xa-than-kagutsuchiv3",
             "image": "f_auto,q_auto/skins/valhein/xa-than-kagutsuchiv3"
         },
@@ -1194,28 +1194,28 @@
         {
             "hero": "Violet",
             "name": "Đặc dị",
-            "sort": 1,
+            "sort": 2,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/dac-di",
             "image": "f_auto,q_auto/skins/violet/dac-di"
         },
         {
             "hero": "Violet",
             "name": "DJ Câu hồn",
-            "sort": 3,
+            "sort": 4,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/dj-cau-hon",
             "image": "f_auto,q_auto/skins/violet/dj-cau-hon"
         },
         {
             "hero": "Violet",
             "name": "Nữ hoàng pháo hoa",
-            "sort": 4,
+            "sort": 5,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/nu-hoang-phao-hoa",
             "image": "f_auto,q_auto/skins/violet/nu-hoang-phao-hoa"
         },
         {
             "hero": "Violet",
             "name": "Thần Long tỷ tỷ",
-            "sort": 6,
+            "sort": 7,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/than-long-ty-ty",
             "image": "f_auto,q_auto/skins/violet/than-long-ty-ty"
         },
@@ -1565,7 +1565,7 @@
         {
             "hero": "Gildur",
             "name": "Tiệc bãi biển",
-            "sort": 2,
+            "sort": 3,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/gildur/tiec-bai-bien",
             "image": "f_auto,q_auto/skins/gildur/tiec-bai-bien"
         },
@@ -1901,7 +1901,7 @@
         {
             "hero": "Ngộ Không",
             "name": "Ngộ khá trẩu",
-            "sort": 4,
+            "sort": 5,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/ngo-kha-trau",
             "image": "f_auto,q_auto/skins/ngo-khong/ngo-kha-trau"
         },
@@ -2083,7 +2083,7 @@
         {
             "hero": "Sinestrea",
             "name": "Tiểu thư Băng giá",
-            "sort": 3,
+            "sort": 4,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/sinestrea/tieu-thu-bang-gia",
             "image": "f_auto,q_auto/skins/sinestrea/tieu-thu-bang-gia"
         },
@@ -2146,7 +2146,7 @@
         {
             "hero": "Tel'Annas",
             "name": "Vũ khúc yêu hồ",
-            "sort": 3,
+            "sort": 4,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/tel-annas/vu-khuc-yeu-ho",
             "image": "f_auto,q_auto/skins/tel-annas/vu-khuc-yeu-ho"
         },
@@ -2209,14 +2209,14 @@
         {
             "hero": "Tulen",
             "name": "Tân thần hoàng kim",
-            "sort": 5,
+            "sort": 6,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/tulen/tan-than-hoang-kim",
             "image": "f_auto,q_auto/skins/tulen/tan-than-hoang-kim"
         },
         {
             "hero": "Valhein",
             "name": "Khiêu chiến",
-            "sort": 6,
+            "sort": 7,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/khieu-chien",
             "image": "f_auto,q_auto/skins/valhein/khieu-chien"
         },
@@ -2230,14 +2230,14 @@
         {
             "hero": "Violet",
             "name": "Lam tước",
-            "sort": 2,
+            "sort": 3,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/lam-tuoc",
             "image": "f_auto,q_auto/skins/violet/lam-tuoc"
         },
         {
             "hero": "Violet",
             "name": "Pháo hoa Neon",
-            "sort": 5,
+            "sort": 6,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/phao-hoa-neon",
             "image": "f_auto,q_auto/skins/violet/phao-hoa-neon"
         },
@@ -2373,6 +2373,166 @@
             "sort": 5,
             "thumb": "c_limit,w_240,f_auto,q_auto/skins/zuka/manh-ho",
             "image": "f_auto,q_auto/skins/zuka/manh-ho"
+        },
+        {
+            "hero": "Aoi",
+            "name": "Hoàng kim công chúa",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/aoi/hoang-kim-cong-chua",
+            "image": "f_auto,q_auto/skins/aoi/hoang-kim-cong-chua"
+        },
+        {
+            "hero": "Elsu",
+            "name": "Chiến binh bóng tối",
+            "sort": 1,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/chien-binh-bong-toi",
+            "image": "f_auto,q_auto/skins/elsu/chien-binh-bong-toi"
+        },
+        {
+            "hero": "Elsu",
+            "name": "Hỏa diệm Chu Tước",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/hoa-diem-chu-tuoc",
+            "image": "f_auto,q_auto/skins/elsu/hoa-diem-chu-tuoc"
+        },
+        {
+            "hero": "Elsu",
+            "name": "Trấn Thiên phi hồ",
+            "sort": 6,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/elsu/tran-thien-phi-ho",
+            "image": "f_auto,q_auto/skins/elsu/tran-thien-phi-ho"
+        },
+        {
+            "hero": "Gildur",
+            "name": "Bác học thiên tài",
+            "sort": 2,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/gildur/bac-hoc-thien-tai",
+            "image": "f_auto,q_auto/skins/gildur/bac-hoc-thien-tai"
+        },
+        {
+            "hero": "Grakk",
+            "name": "Đi vào lòng đất",
+            "sort": 6,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/grakk/di-vao-long-dat",
+            "image": "f_auto,q_auto/skins/grakk/di-vao-long-dat"
+        },
+        {
+            "hero": "Hayate",
+            "name": "Siêu đạo chích Kid",
+            "sort": 6,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/hayate/sieu-dao-chich-kid",
+            "image": "f_auto,q_auto/skins/hayate/sieu-dao-chich-kid"
+        },
+        {
+            "hero": "Keera",
+            "name": "Quán quân",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/keera/quan-quan",
+            "image": "f_auto,q_auto/skins/keera/quan-quan"
+        },
+        {
+            "hero": "Natalya",
+            "name": "Nữ quái công nghệ",
+            "sort": 5,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/natalya/nu-quai-cong-nghe",
+            "image": "f_auto,q_auto/skins/natalya/nu-quai-cong-nghe"
+        },
+        {
+            "hero": "Natalya",
+            "name": "Phù Thủy Bóng Đêm",
+            "sort": 7,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/natalya/phu-thuy-bong-dem",
+            "image": "f_auto,q_auto/skins/natalya/phu-thuy-bong-dem"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Hỏa nhãn kim tinh",
+            "sort": 2,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/hoa-nhan-kim-tinh",
+            "image": "f_auto,q_auto/skins/ngo-khong/hoa-nhan-kim-tinh"
+        },
+        {
+            "hero": "Ngộ Không",
+            "name": "Nhóc tì bá đạov2",
+            "sort": 8,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-daov2",
+            "image": "f_auto,q_auto/skins/ngo-khong/nhoc-ti-ba-daov2"
+        },
+        {
+            "hero": "Sinestrea",
+            "name": "Giấc mộng biển xanh",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/sinestrea/giac-mong-bien-xanh",
+            "image": "f_auto,q_auto/skins/sinestrea/giac-mong-bien-xanh"
+        },
+        {
+            "hero": "Sinestrea",
+            "name": "Định Vị Tuyệt Đối",
+            "sort": 5,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/sinestrea/dinh-vi-tuyet-doi",
+            "image": "f_auto,q_auto/skins/sinestrea/dinh-vi-tuyet-doi"
+        },
+        {
+            "hero": "Sinestrea",
+            "name": "WaVe",
+            "sort": 6,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/sinestrea/wave",
+            "image": "f_auto,q_auto/skins/sinestrea/wave"
+        },
+        {
+            "hero": "Tel'Annas",
+            "name": "Jujutsu Socerer",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/tel-annas/jujutsu-socerer",
+            "image": "f_auto,q_auto/skins/tel-annas/jujutsu-socerer"
+        },
+        {
+            "hero": "Toro",
+            "name": "Tử Lôi Thần Ngưu",
+            "sort": 3,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/toro/tu-loi-than-nguu",
+            "image": "f_auto,q_auto/skins/toro/tu-loi-than-nguu"
+        },
+        {
+            "hero": "Tulen",
+            "name": "Tiêu Dao Vũ Thần",
+            "sort": 5,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/tulen/tieu-dao-vu-than",
+            "image": "f_auto,q_auto/skins/tulen/tieu-dao-vu-than"
+        },
+        {
+            "hero": "Valhein",
+            "name": "Quang vinh",
+            "sort": 5,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/quang-vinh",
+            "image": "f_auto,q_auto/skins/valhein/quang-vinh"
+        },
+        {
+            "hero": "Valhein",
+            "name": "10.Thứ nguyên vệ thần",
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/10-thu-nguyen-ve-than",
+            "image": "f_auto,q_auto/skins/valhein/10-thu-nguyen-ve-than"
+        },
+        {
+            "hero": "Violet",
+            "name": "Phi công trẻ",
+            "sort": 1,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/violet/phi-cong-tre",
+            "image": "f_auto,q_auto/skins/violet/phi-cong-tre"
+        },
+        {
+            "hero": "Zata",
+            "name": "Chí tôn Tà phượng",
+            "sort": 2,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zata/chi-ton-ta-phuong",
+            "image": "f_auto,q_auto/skins/zata/chi-ton-ta-phuong"
+        },
+        {
+            "hero": "Zephys",
+            "name": "Inosuke Hashibira",
+            "sort": 4,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/zephys/inosuke-hashibira",
+            "image": "f_auto,q_auto/skins/zephys/inosuke-hashibira"
         }
     ]
 }
