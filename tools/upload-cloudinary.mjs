@@ -26,7 +26,11 @@
                         Dùng khi thư mục của tướng chứa ĐỦ tất cả skin của tướng.
        --prune          liệt kê ảnh trên Cloudinary (trong thư mục FOLDER) mà skins.json
                         không còn dùng. Thêm --yes để thực sự xóa chúng.
-       --yes            xác nhận xóa cho --prune
+       --rename-ids     đổi tên ID các ảnh cũ trên Cloudinary để bỏ số ở đầu
+                        (02-than-tuong-am-nhac -> than-tuong-am-nhac), cập nhật skins.json.
+                        Không upload lại ảnh, không dùng skins-src. Không có --yes thì chỉ xem trước.
+                        Sau khi chạy xong phải commit + push skins.json ngay (URL cũ hết hiệu lực).
+       --yes            xác nhận cho --prune và --rename-ids
 */
 
 import { readdir, readFile, writeFile, stat } from "node:fs/promises";
@@ -41,6 +45,7 @@ const REPLACE = has("--replace");
 const SYNC = has("--sync");
 const PRUNE = has("--prune");
 const YES = has("--yes");
+const RENAME_IDS = has("--rename-ids");
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(here, process.env.SRC_DIR || "../skins-src");
@@ -67,9 +72,11 @@ if(PRUNE && !HAS_KEYS){
     process.exit(1);
 }
 
-try{ await stat(SRC); }catch{
-    console.error("Không thấy thư mục nguồn: " + SRC);
-    process.exit(1);
+if(!RENAME_IDS){
+    try{ await stat(SRC); }catch{
+        console.error("Không thấy thư mục nguồn: " + SRC);
+        process.exit(1);
+    }
 }
 
 const FULL_WIDTH = 800;       // ảnh upload đã thu nhỏ để tiết kiệm dung lượng lưu trữ
@@ -138,6 +145,84 @@ const used = new Set();          // mọi public id đang dùng (tránh trùng k
 for(const [key, s] of merged){
     const id = publicIdFromUrl(s.image);
     if(id){ previousIds.set(key, id); used.add(id); }
+}
+
+/* ---------- đổi tên ID ảnh cũ: bỏ số ở đầu (--rename-ids) ---------- */
+
+if(RENAME_IDS){
+
+    console.log("=== Đổi tên ID ảnh cũ (bỏ số ở đầu) ===");
+
+    const errText = err => (err && (err.message || (err.error && err.error.message))) || JSON.stringify(err);
+    const plan = [];
+    const targets = new Set();
+
+    for(const entry of merged.values()){
+
+        const from = publicIdFromUrl(entry.image);
+        if(!from) continue;
+
+        const cut = from.lastIndexOf("/");
+        const dir = from.slice(0, cut);
+
+        if(!/^\d+-/.test(from.slice(cut + 1))) continue;   // chỉ đổi ID còn dính số ở đầu
+
+        const stem = dir + "/" + slug(entry.name);
+        let to = stem;
+        for(let n = 2; used.has(to) || targets.has(to); n++) to = stem + "-" + n;
+        targets.add(to);
+
+        plan.push({ entry, from, to });
+    }
+
+    console.log(`Cần đổi: ${plan.length} / ${merged.size} ảnh.`);
+    plan.slice(0, 30).forEach(p => console.log(`  ${p.from}  ->  ${p.to}`));
+    if(plan.length > 30) console.log(`  ... và ${plan.length - 30} ảnh nữa`);
+
+    if(plan.length === 0) process.exit(0);
+
+    if(!YES || DRY){
+        console.log("\nChưa đổi gì. Nếu danh sách đúng thì chạy lại thêm --yes.");
+        console.log("Nên chạy trước:  npm run cloudinary -- --prune --yes  (xóa ảnh thừa, tránh trùng tên đích).");
+        process.exit(0);
+    }
+
+    let ok = 0, nameFail = 0;
+    const skipped = [];
+
+    const save = () => writeFile(target, JSON.stringify({ baseUrl, skins: [...merged.values()] }, null, 4) + "\n");
+
+    for(const p of plan){
+
+        try{
+            await cloudinary.uploader.rename(p.from, p.to, {
+                type: "upload", resource_type: "image", overwrite: false, invalidate: true
+            });
+        }catch(err){
+            skipped.push(p);
+            console.error(`✖ ${p.from} -> ${p.to}: ${errText(err)}`);
+            continue;
+        }
+
+        // ID đã đổi trên Cloudinary -> ghi skins.json ngay để không bao giờ lệch
+        p.entry.image = p.entry.image.replace(p.from, p.to);
+        p.entry.thumb = p.entry.thumb.replace(p.from, p.to);
+        await save();
+        ok++;
+
+        // Tài khoản "dynamic folder": tên hiển thị trong Media Library không tự đổi theo ID
+        try{
+            await cloudinary.api.update(p.to, { display_name: p.to.slice(p.to.lastIndexOf("/") + 1) });
+        }catch{ nameFail++; }
+
+        console.log(`✔ [${ok}/${plan.length}] ${p.to}`);
+    }
+
+    console.log(`\nĐã đổi ${ok} ảnh, bỏ qua ${skipped.length}.`);
+    if(nameFail) console.log(`(${nameFail} ảnh đã đổi ID nhưng tên hiển thị trong Media Library chưa đổi theo; không ảnh hưởng hoạt động.)`);
+    if(skipped.length) console.log("Ảnh bị bỏ qua giữ nguyên ID cũ (thường do đã có ảnh trùng tên đích: chạy --prune --yes rồi thử lại).");
+    console.log("\n>>> BÂY GIỜ commit và push skins.json ngay, nếu không web sẽ trỏ tới ID cũ không còn tồn tại. <<<");
+    process.exit(skipped.length ? 1 : 0);
 }
 
 /* ---------- gom danh sách file trong skins-src ---------- */

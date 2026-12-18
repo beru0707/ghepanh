@@ -32,6 +32,16 @@
 
    Chỉ động tới thư mục `skins/` trên Cloudinary; `Shop acc`, `samples`... không bị đụng.
 
+   **Bỏ số ở đầu tên ảnh trong Cloudinary** (ảnh cũ như `02-than-tuong-am-nhac` -> `than-tuong-am-nhac`):
+
+       npm run cloudinary -- --prune --yes         (1. dọn ảnh thừa trước, tránh trùng tên đích)
+       npm run cloudinary -- --rename-ids          (2. xem trước danh sách sẽ đổi)
+       npm run cloudinary -- --rename-ids --yes    (3. đổi thật)
+
+   Không upload lại ảnh, không cần thư mục `skins-src`. **Chạy xong phải commit + push `skins.json` ngay**
+   (ID cũ không còn tồn tại, web chưa push sẽ bị mất ảnh trong lúc chờ). Ảnh nào đổi không được
+   (thường do trùng tên đích) giữ nguyên ID cũ và vẫn hoạt động bình thường.
+
    Các cờ khác: `-- --dry` (không upload), `-- --replace` (tạo lại danh sách từ đầu).
 
 ---
