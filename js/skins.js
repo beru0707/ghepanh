@@ -85,11 +85,11 @@ async function loadSkinCatalog(){
 
                 }
 
-                // Hậu tố phiên bản: "... v2" hoặc "...Thế2" -> base + ver (không có hậu tố: ver = 1)
+                // Hậu tố phiên bản: "... v2", "...Thếv2" hoặc "...Thế2" -> base + ver (không có hậu tố: ver = 1)
                 let base = name;
                 let ver = 1;
 
-                const vm = name.match(/^(.*\S)\s+[vV](\d+)$/u) || name.match(/^(.*\p{L})(\d+)$/u);
+                const vm = name.match(/^(.*\S)\s*[vV](\d+)$/u) || name.match(/^(.*\p{L})(\d+)$/u);
 
                 if(vm){
 
