@@ -85,6 +85,19 @@ async function loadSkinCatalog(){
 
                 }
 
+                // Hậu tố phiên bản: "... v2" hoặc "...Thế2" -> base + ver (không có hậu tố: ver = 1)
+                let base = name;
+                let ver = 1;
+
+                const vm = name.match(/^(.*\S)\s+[vV](\d+)$/u) || name.match(/^(.*\p{L})(\d+)$/u);
+
+                if(vm){
+
+                    base = vm[1].trim();
+                    ver = Number(vm[2]);
+
+                }
+
                 const key = s.hero + "|" + name;
 
                 const cur = byKey.get(key);
@@ -95,6 +108,8 @@ async function loadSkinCatalog(){
                     hero: String(s.hero),
                     name,
                     sort,
+                    base: normalizeSkinText(base),
+                    ver,
                     image: resolveUrl(String(s.image)),
                     thumb: resolveUrl(String(s.thumb || s.image)),
                     key: normalizeSkinText(s.hero + " " + name)
@@ -201,6 +216,9 @@ function sortSkins(list, tokens){
                 return (a.sort - b.sort) * dir;
 
             }
+
+            // Cùng số thứ tự + cùng tên gốc: các phiên bản v1, v2, v3... xếp TĂNG dần
+            if(a.base === b.base && a.ver !== b.ver) return a.ver - b.ver;
 
             return byOrder(a, b);
 
