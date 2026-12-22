@@ -23,6 +23,7 @@ const BASE_URL = (process.env.R2_PUBLIC_URL || "").replace(/\/+$/, "");
 const FULL_WIDTH = 800;
 const THUMB_WIDTH = 240;
 const EXTS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+const IGNORED_NAME = /^\s*(\d{1,3}\s*_\s*)?(screenshot|screen shot|ảnh chụp màn hình)/i;
 
 const slug = text =>
     text.normalize("NFD")
@@ -52,7 +53,7 @@ for(const heroDir of heroDirs){
 
     const hero = heroDir.name;
     const files = (await readdir(path.join(SRC, hero)))
-        .filter(f => EXTS.has(path.extname(f).toLowerCase()))
+        .filter(f => EXTS.has(path.extname(f).toLowerCase()) && !IGNORED_NAME.test(f))
         .sort((a, b) => a.localeCompare(b, "vi"));
 
     for(const file of files){

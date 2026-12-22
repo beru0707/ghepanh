@@ -83,6 +83,9 @@ const FULL_WIDTH = 800;       // ảnh upload đã thu nhỏ để tiết kiệm
 const THUMB = "c_limit,w_240,f_auto,q_auto";
 const FULL = "f_auto,q_auto";
 const EXTS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+
+// Ảnh chụp màn hình (Screenshot_2026...png) không phải skin: bỏ qua, không upload, không đưa vào skins.json
+const IGNORED_NAME = /^\s*(\d{1,3}\s*_\s*)?(screenshot|screen shot|ảnh chụp màn hình)/i;
 const NUM_PREFIX = /^(\d{1,3})\s*_\s*(.+)$/;
 
 const slug = text =>
@@ -132,7 +135,10 @@ function normalizeEntry(s){
 // merged: key -> mục skin (giữ nguyên thứ tự xuất hiện); bỏ mục trùng (ưu tiên mục có số)
 const merged = new Map();
 
+let droppedShots = 0;
+
 for(const raw of previous){
+    if(IGNORED_NAME.test(String(raw.name))){ droppedShots++; continue; }
     const s = normalizeEntry(raw);
     const key = keyOf(s.hero, s.name);
     const cur = merged.get(key);
@@ -237,7 +243,7 @@ const heroDirs = (await readdir(SRC, { withFileTypes: true }))
 for(const dir of heroDirs){
 
     const files = (await readdir(path.join(SRC, dir.name)))
-        .filter(f => EXTS.has(path.extname(f).toLowerCase()))
+        .filter(f => EXTS.has(path.extname(f).toLowerCase()) && !IGNORED_NAME.test(f))
         .sort((a, b) => a.localeCompare(b, "vi"));
 
     for(const file of files){
@@ -367,6 +373,8 @@ if(stale.length){
 const allSkins = [...merged.values()];
 
 await writeFile(target, JSON.stringify({ baseUrl, skins: allSkins }, null, 4) + "\n");
+
+if(droppedShots) console.log(`ℹ Đã loại ${droppedShots} mục "Screenshot" khỏi skins.json.`);
 
 console.log(`\nXong: ${jobs.length} file lần này (${uploadedNew} ảnh mới, ${existing} đã có sẵn trên Cloudinary), ${failed.length} lỗi.`);
 console.log(`Tổng trong skins.json: ${allSkins.length} skin.`);

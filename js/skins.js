@@ -67,6 +67,7 @@ async function loadSkinCatalog(){
 
         list
             .filter(s => s && s.hero && s.name && s.image)
+            .filter(s => !/^\s*(\d{1,3}\s*_\s*)?(screenshot|screen shot|ảnh chụp màn hình)/i.test(String(s.name)))
             .forEach(s => {
 
                 let name = String(s.name);
