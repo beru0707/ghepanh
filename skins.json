@@ -2887,9 +2887,10 @@
         },
         {
             "hero": "Valhein",
-            "name": "10.Thứ nguyên vệ thần",
-            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/10-thu-nguyen-ve-than",
-            "image": "f_auto,q_auto/skins/valhein/10-thu-nguyen-ve-than"
+            "name": "Thứ nguyên vệ thần",
+            "sort": 10,
+            "thumb": "c_limit,w_240,f_auto,q_auto/skins/valhein/thu-nguyen-ve-than",
+            "image": "f_auto,q_auto/skins/valhein/thu-nguyen-ve-than"
         },
         {
             "hero": "Veera",
