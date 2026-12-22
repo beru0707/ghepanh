@@ -76,11 +76,49 @@ function renderSidebar() {
 
             e.stopPropagation();
 
-            files.splice(index, 1);
+            // Xóa đồng bộ cả files lẫn croppedImages (nếu không, bản crop còn sót
+            // sẽ giữ canvas cũ hiển thị dù danh sách ảnh đã trống)
+            const cropped = croppedImages.length > 0;
+            const inSync = cropped && files.length === croppedImages.length;
+
+            if (cropped) {
+
+                croppedImages.splice(index, 1);
+
+                if (inSync) files.splice(index, 1);
+
+            } else {
+
+                files.splice(index, 1);
+
+            }
+
+            if (selectedIndex === index) {
+
+                selectedIndex = -1;
+
+            } else if (selectedIndex > index) {
+
+                selectedIndex--;
+
+            }
+
+            // Không còn ảnh nào -> dọn sạch mọi dữ liệu ghép/crop còn sót
+            if (files.length === 0) {
+
+                croppedImages.length = 0;
+
+                previewImages.length = 0;
+
+                selectedIndex = -1;
+
+            }
 
             updateImageCount();
 
             renderSidebar();
+
+            if (typeof updateResetCropBtn === "function") updateResetCropBtn();
 
             if (typeof mergeImages === "function") {
 
