@@ -190,11 +190,31 @@ function sortSkins(list, tokens){
         // "num-asc" là chiều ngược lại (số nhỏ lên đầu). Skin không có số luôn xếp cuối,
         // giữ thứ tự trong skins.json.
 
-        // Khi đang tìm kiếm: skin có TÊN TƯỚNG khớp từ khóa xếp trước, skin chỉ khớp tên skin xếp sau.
+        // Khi đang tìm kiếm: tên tướng bắt đầu bằng từ khóa xếp đầu, rồi tên tướng chứa từ khóa, cuối cùng là khớp tên skin.
 
         const dir = mode === "num-asc" ? 1 : -1;
 
-        const tier = s => (tokens && tokens.length && tokens.every(t => normalizeSkinText(s.hero).includes(t))) ? 0 : 1;
+        // 0: có từ trong tên tướng BẮT ĐẦU bằng từ khóa (nak -> Nakroth), 1: tên tướng chỉ chứa từ khóa
+        // (nak -> Kriknak), 2: chỉ khớp tên skin
+        const tier = s => {
+
+            if(!tokens || !tokens.length) return 0;
+
+            const hero = normalizeSkinText(s.hero);
+            const words = hero.split(/\s+/);
+
+            let best = 2;
+
+            tokens.forEach(t => {
+
+                if(words.some(w => w.startsWith(t))) best = Math.min(best, 0);
+                else if(hero.includes(t)) best = Math.min(best, 1);
+
+            });
+
+            return best;
+
+        };
 
         sorted.sort((a, b) => {
 
